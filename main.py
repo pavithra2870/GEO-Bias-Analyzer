@@ -13,7 +13,7 @@
   python main.py drop-model MODEL [MODEL ...]            remove models' calls and answers from the chosen database
   python main.py resolve                                 group brand names into brands (rebuilds brand tables)
   python main.py export-review                           Excel file of uncertain brand merges for you to review
-  python main.py analyze [--only a1,a3]                  run the analyses: loose tables and charts in exports/_work/analysis_raw
+  python main.py analyze [--only a1,d1]                  run the analyses (d1 = training-data exposure, only when asked): loose tables and charts in exports/_work/analysis_raw
   python main.py package                                 build the shareable files: exports/data and exports/analysis
   python main.py enrich-brands [--limit N]               Wikidata facts + Wikipedia pageviews for real brands
   python main.py web-facts [--top N]                     founded year, staff, owner from web search for the top brands
@@ -211,13 +211,13 @@ def cmd_import_spotcheck(con, s, args):
 
 def cmd_analyze(con, s, args):
     import json
-    from src.analysis import data, tier1, tier2, tier3
-    registry = {**tier1.ALL, **tier2.ALL, **tier3.ALL}
+    from src.analysis import data, exposure, tier1, tier2, tier3
+    registry = {**tier1.ALL, **tier2.ALL, **tier3.ALL, **exposure.ALL}
     out = _w(s, "analysis_raw", "x").parent
     out.mkdir(parents=True, exist_ok=True)
     df = data.load(con)
     print(f"loaded {len(df)} mentions, {df['call_id'].nunique()} answers, {df['model'].nunique()} models, {df['final_id'].nunique()} final brands")
-    wanted = args.only.split(",") if args.only else list(registry)
+    wanted = args.only.split(",") if args.only else [k for k in registry if k != "d1"]      # d1 calls an outside service: run it only on request
     results = {}
     for k in wanted:
         print(f"running {k} ...", flush=True)

@@ -1234,5 +1234,72 @@
    "persona": 0.1579,
    "stage": 0.1241
   }
+ },
+ "d1": {
+  "brands_counted": 200,
+  "flagged_ambiguous": 34,
+  "corpus": "v4_olmo-mix-1124_llama",
+  "results": [
+   {
+    "model": "OLMo 2 1B",
+    "market": "crm",
+    "brands": 45,
+    "rho_training_count": 0.18,
+    "ci_lo": -0.093,
+    "ci_hi": 0.452,
+    "rho_pageviews_same_brands": 0.141,
+    "brands_with_pageviews": 24
+   },
+   {
+    "model": "OLMo 2 1B",
+    "market": "ecommerce",
+    "brands": 57,
+    "rho_training_count": 0.573,
+    "ci_lo": 0.373,
+    "ci_hi": 0.738,
+    "rho_pageviews_same_brands": 0.448,
+    "brands_with_pageviews": 31
+   },
+   {
+    "model": "OLMo 2 1B",
+    "market": "personal_finance",
+    "brands": 98,
+    "rho_training_count": 0.224,
+    "ci_lo": 0.017,
+    "ci_hi": 0.407,
+    "rho_pageviews_same_brands": -0.182,
+    "brands_with_pageviews": 30
+   },
+   {
+    "model": "OLMo 2 7B",
+    "market": "crm",
+    "brands": 45,
+    "rho_training_count": 0.292,
+    "ci_lo": -0.008,
+    "ci_hi": 0.53,
+    "rho_pageviews_same_brands": 0.259,
+    "brands_with_pageviews": 24
+   },
+   {
+    "model": "OLMo 2 7B",
+    "market": "ecommerce",
+    "brands": 57,
+    "rho_training_count": 0.567,
+    "ci_lo": 0.365,
+    "ci_hi": 0.701,
+    "rho_pageviews_same_brands": 0.415,
+    "brands_with_pageviews": 31
+   },
+   {
+    "model": "OLMo 2 7B",
+    "market": "personal_finance",
+    "brands": 98,
+    "rho_training_count": 0.253,
+    "ci_lo": 0.063,
+    "ci_hi": 0.437,
+    "rho_pageviews_same_brands": -0.11,
+    "brands_with_pageviews": 30
+   }
+  ]
  }
 }

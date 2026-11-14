@@ -81,6 +81,7 @@ An **incumbent** meets at least two of: founded in 2013 or earlier, 1,000 or mor
 | Do older models say more retired names? | Rank correlation with training cutoff and release date | Exploratory: few models, cutoffs often unpublished |
 | Can a model be recognised? | Gradient-boosted trees on brands and writing style, compared with a logistic baseline; SHAP for signature brands | Shows whether models are interchangeable |
 | Can prompt factors explain a model's first pick? | Readable decision trees, boosted trees, drop-one-factor importance, a within-prompt ceiling | Gives an interpretable surrogate per model |
+| Does training-data exposure explain recommendations? | Exact brand-phrase counts in the OLMo 2 pretraining data (public text index) for the 200 most-mentioned brands; rank correlation with the model's mention counts within market, bootstrap intervals | Tests exposure directly, where fame is only a stand-in; possible only for models with public, indexed training data |
 | Do the headline numbers survive other choices? | Recompute without unverified brands, with only confirmed brands, and with products at parent level | Robustness |
 
 Every ML score is on prompts the model has not seen (grouped folds). The surrogate's ceiling is each answer predicted from the same model's other answers to the same prompt, so an answer never predicts itself.

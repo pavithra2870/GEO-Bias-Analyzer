@@ -28,6 +28,7 @@ People increasingly ask a chatbot "what's the best CRM?" instead of searching th
 - **India questions send people to Indian sites.** In personal finance 13% of mentions go to .in websites, against 0.2% for global and US questions.
 - **Every model has a fingerprint.** A classifier tells which of the 14 models wrote an answer 71% of the time (chance is 7%).
 - **A simple rule explains most of what a model puts first.** Knowing only the category, persona, stage and country predicts a model's first pick 73% of the time on questions it has not seen.
+- **Training data explains part of it.** For the two OLMo 2 models, the more often a brand appears in their training text, the more they recommend it: strongly in ecommerce (rank correlation +0.57), modestly in personal finance (+0.22 and +0.25), weakly in CRM (+0.18 and +0.29).
 
 ![Top brands per category](exports/analysis/figures/a1_top_brands.png)
 
@@ -38,6 +39,8 @@ People increasingly ask a chatbot "what's the best CRM?" instead of searching th
 ![Model fingerprinting](exports/analysis/figures/c1_fingerprint.png)
 
 ![Surrogate models](exports/analysis/figures/c2_surrogate.png)
+
+![Training-data exposure and recommendations](exports/analysis/figures/d1_training_exposure.png)
 
 ## How it works
 
