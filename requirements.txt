@@ -1,0 +1,16 @@
+duckdb>=1.1
+requests>=2.32
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
+tzdata>=2024.1
+openpyxl>=3.1
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+statsmodels>=0.14
+matplotlib>=3.8
+networkx>=3.2
+scikit-learn>=1.5
+xgboost>=2.1
+shap>=0.46

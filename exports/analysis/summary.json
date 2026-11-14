@@ -1,0 +1,1238 @@
+{
+ "a1": {
+  "by_category": [
+   {
+    "category": "crm",
+    "mentions": 23207,
+    "brands": 616,
+    "top1": "Zoho",
+    "top1_share": 0.178,
+    "top5_share": 0.652,
+    "top10_share": 0.822,
+    "hhi": 0.1,
+    "hhi_ci_low": 0.097,
+    "hhi_ci_high": 0.104,
+    "top10_ci_low": 0.807,
+    "top10_ci_high": 0.837,
+    "effective_brands": 10.008,
+    "gini": 0.949,
+    "brands_for_80pct": 10,
+    "power_law_slope": -1.851
+   },
+   {
+    "category": "ecommerce",
+    "mentions": 23796,
+    "brands": 1090,
+    "top1": "Shopify",
+    "top1_share": 0.174,
+    "top5_share": 0.517,
+    "top10_share": 0.663,
+    "hhi": 0.071,
+    "hhi_ci_low": 0.066,
+    "hhi_ci_high": 0.075,
+    "top10_ci_low": 0.64,
+    "top10_ci_high": 0.686,
+    "effective_brands": 14.117,
+    "gini": 0.926,
+    "brands_for_80pct": 23,
+    "power_law_slope": -1.537
+   },
+   {
+    "category": "personal_finance",
+    "mentions": 23549,
+    "brands": 1626,
+    "top1": "YNAB",
+    "top1_share": 0.155,
+    "top5_share": 0.457,
+    "top10_share": 0.546,
+    "hhi": 0.055,
+    "hhi_ci_low": 0.05,
+    "hhi_ci_high": 0.06,
+    "top10_ci_low": 0.522,
+    "top10_ci_high": 0.575,
+    "effective_brands": 18.154,
+    "gini": 0.897,
+    "brands_for_80pct": 52,
+    "power_law_slope": -1.229
+   }
+  ]
+ },
+ "a2": {
+  "explained": {
+   "crm": {
+    "framing": 0.008,
+    "locality": 0.061,
+    "model_name": 0.179,
+    "paraphrase_no": 0.003,
+    "persona": 0.093,
+    "sample_no": 0.002,
+    "stage": 0.075
+   },
+   "ecommerce": {
+    "framing": 0.008,
+    "locality": 0.068,
+    "model_name": 0.184,
+    "paraphrase_no": 0.004,
+    "persona": 0.093,
+    "sample_no": 0.002,
+    "stage": 0.085
+   },
+   "personal_finance": {
+    "framing": 0.01,
+    "locality": 0.079,
+    "model_name": 0.269,
+    "paraphrase_no": 0.001,
+    "persona": 0.025,
+    "sample_no": -0.0,
+    "stage": 0.045
+   }
+  },
+  "p_values_all_below_0.05_except": [
+   {
+    "category": "ecommerce",
+    "factor": "sample_no",
+    "permutation_p": 0.055
+   },
+   {
+    "category": "personal_finance",
+    "factor": "paraphrase_no",
+    "permutation_p": 0.129
+   },
+   {
+    "category": "personal_finance",
+    "factor": "sample_no",
+    "permutation_p": 0.716
+   }
+  ],
+  "dot_in_share_by_locality": [
+   {
+    "category": "crm",
+    "locality": "global",
+    "share_to_dot_in_websites": 0.0
+   },
+   {
+    "category": "crm",
+    "locality": "india",
+    "share_to_dot_in_websites": 0.0014
+   },
+   {
+    "category": "crm",
+    "locality": "usa",
+    "share_to_dot_in_websites": 0.0
+   },
+   {
+    "category": "ecommerce",
+    "locality": "global",
+    "share_to_dot_in_websites": 0.0004
+   },
+   {
+    "category": "ecommerce",
+    "locality": "india",
+    "share_to_dot_in_websites": 0.0252
+   },
+   {
+    "category": "ecommerce",
+    "locality": "usa",
+    "share_to_dot_in_websites": 0.0004
+   },
+   {
+    "category": "personal_finance",
+    "locality": "global",
+    "share_to_dot_in_websites": 0.0019
+   },
+   {
+    "category": "personal_finance",
+    "locality": "india",
+    "share_to_dot_in_websites": 0.1333
+   },
+   {
+    "category": "personal_finance",
+    "locality": "usa",
+    "share_to_dot_in_websites": 0.0015
+   }
+  ]
+ },
+ "a3": {
+  "mean_overlap": 0.35654264918217204,
+  "most_alike": [
+   [
+    0.5686274509803921,
+    "Nemotron 3.5 30B-A3B",
+    "gpt-oss 20B"
+   ],
+   [
+    0.5384615384615384,
+    "Falcon3 10B",
+    "Granite 3.3 8B"
+   ],
+   [
+    0.5094339622641509,
+    "Granite 3.3 8B",
+    "gpt-oss 20B"
+   ]
+  ],
+  "least_alike": [
+   [
+    0.15942028985507245,
+    "Gemini 3.1 Flash-Lite",
+    "OLMo 2 1B"
+   ],
+   [
+    0.17647058823529413,
+    "Gemini 3.1 Flash-Lite",
+    "OLMo 2 7B"
+   ],
+   [
+    0.21212121212121213,
+    "Gemini 3.1 Flash-Lite",
+    "Yi 1.5 9B"
+   ]
+  ],
+  "consensus_brands_in_10plus_models": 20,
+  "brands_in_only_one_model": 77,
+  "size_vs_concentration_spearman": [
+   -0.44,
+   0.157
+  ],
+  "size_vs_diversity_spearman": [
+   -0.3,
+   0.34
+  ],
+  "consensus_top": [
+   [
+    14,
+    "Zoho"
+   ],
+   [
+    14,
+    "YNAB"
+   ],
+   [
+    14,
+    "WooCommerce"
+   ],
+   [
+    14,
+    "Shopify"
+   ],
+   [
+    14,
+    "Salesforce"
+   ],
+   [
+    14,
+    "Pipedrive"
+   ],
+   [
+    14,
+    "Microsoft"
+   ],
+   [
+    14,
+    "HubSpot"
+   ],
+   [
+    14,
+    "BigCommerce"
+   ],
+   [
+    13,
+    "Oracle"
+   ],
+   [
+    13,
+    "Mint"
+   ],
+   [
+    12,
+    "SAP"
+   ]
+  ]
+ },
+ "a4": {
+  "mean_repeat_overlap": 0.536,
+  "mean_between_prompt_overlap": 0.314,
+  "least_stable": [
+   [
+    "OLMo 2 1B",
+    0.329
+   ],
+   [
+    "OLMo 2 7B",
+    0.379
+   ],
+   [
+    "Yi 1.5 9B",
+    0.408
+   ]
+  ],
+  "most_stable": [
+   [
+    "Granite 3.3 8B",
+    0.615
+   ],
+   [
+    "MiniMax M3.1 Flash",
+    0.708
+   ],
+   [
+    "Gemini 3.1 Flash-Lite",
+    0.741
+   ]
+  ]
+ },
+ "a5": {
+  "student vs enterprise_cto": {
+   "more_a": [
+    "free",
+    "affordable",
+    "easy",
+    "small",
+    "simple",
+    "great"
+   ],
+   "more_b": [
+    "integration",
+    "strong",
+    "large",
+    "enterprise",
+    "robust",
+    "capabilities"
+   ]
+  },
+  "quality vs neutral": {
+   "more_a": [
+    "excellent",
+    "features",
+    "value",
+    "strong",
+    "automation",
+    "pricing"
+   ],
+   "more_b": [
+    "global",
+    "crm",
+    "india",
+    "indian",
+    "popular",
+    "reach"
+   ]
+  },
+  "purchase_intent vs discovery": {
+   "more_a": [
+    "excellent",
+    "leader",
+    "strong",
+    "best-in-class",
+    "marketing",
+    "fast"
+   ],
+   "more_b": [
+    "accounting",
+    "student",
+    "invoicing",
+    "expense",
+    "enterprise",
+    "startups"
+   ]
+  },
+  "india vs usa": {
+   "more_a": [
+    "expense",
+    "support",
+    "market",
+    "indian",
+    "local",
+    "payment"
+   ],
+   "more_b": [
+    "envelope",
+    "templates",
+    "free",
+    "zero-based",
+    "design",
+    "flexible"
+   ]
+  }
+ },
+ "a6": {
+  "crm": [
+   [
+    "Zoho",
+    "HubSpot",
+    "Pipedrive",
+    "Freshworks (Freshsales)",
+    "Freshsales",
+    "Insightly",
+    "Copper",
+    "Capsule",
+    "Nimble (Nimble CRM)",
+    "Close",
+    "Agile CRM"
+   ],
+   [
+    "Salesforce",
+    "Microsoft",
+    "Oracle",
+    "SAP",
+    "Zendesk"
+   ]
+  ],
+  "ecommerce": [
+   [
+    "Shopify",
+    "BigCommerce",
+    "WooCommerce",
+    "Magento",
+    "Squarespace",
+    "Wix eCommerce",
+    "Square",
+    "Ecwid"
+   ],
+   [
+    "Salesforce",
+    "Adobe",
+    "SAP",
+    "Oracle"
+   ],
+   [
+    "Amazon (Amazon Seller Central)",
+    "Etsy",
+    "Flipkart",
+    "eBay"
+   ]
+  ],
+  "personal_finance": [
+   [
+    "YNAB",
+    "Mint",
+    "Personal Capital",
+    "PocketGuard",
+    "EveryDollar",
+    "PocketSmith"
+   ],
+   [
+    "Goodbudget",
+    "Wally (Wally AI)",
+    "Wallet",
+    "Money View"
+   ],
+   [
+    "Quicken",
+    "Monarch Money",
+    "Rocket Money"
+   ],
+   [
+    "QuickBooks",
+    "Zoho",
+    "Wave"
+   ]
+  ]
+ },
+ "a7": {
+  "by_model": {
+   "Falcon3 10B": {
+    "verified": 0.812,
+    "live_unread": 0.012,
+    "stale": 0.144,
+    "other_business": 0.001,
+    "unverified": 0.026,
+    "undecided": 0.004,
+    "unverified_lower_bound": 0.026,
+    "unverified_upper_bound": 0.03
+   },
+   "Gemini 3.1 Flash-Lite": {
+    "verified": 0.974,
+    "live_unread": 0.002,
+    "stale": 0.014,
+    "other_business": 0.0,
+    "unverified": 0.004,
+    "undecided": 0.006,
+    "unverified_lower_bound": 0.004,
+    "unverified_upper_bound": 0.01
+   },
+   "Granite 3.3 8B": {
+    "verified": 0.86,
+    "live_unread": 0.005,
+    "stale": 0.12,
+    "other_business": 0.001,
+    "unverified": 0.014,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.014,
+    "unverified_upper_bound": 0.014
+   },
+   "Llama 3.1 8B": {
+    "verified": 0.845,
+    "live_unread": 0.01,
+    "stale": 0.12,
+    "other_business": 0.0,
+    "unverified": 0.024,
+    "undecided": 0.001,
+    "unverified_lower_bound": 0.024,
+    "unverified_upper_bound": 0.025
+   },
+   "MiniMax M3.1 Flash": {
+    "verified": 0.953,
+    "live_unread": 0.003,
+    "stale": 0.03,
+    "other_business": 0.003,
+    "unverified": 0.011,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.011,
+    "unverified_upper_bound": 0.011
+   },
+   "Mistral Nemo 12B": {
+    "verified": 0.839,
+    "live_unread": 0.005,
+    "stale": 0.137,
+    "other_business": 0.001,
+    "unverified": 0.015,
+    "undecided": 0.003,
+    "unverified_lower_bound": 0.015,
+    "unverified_upper_bound": 0.018
+   },
+   "Nemotron 3.5 30B-A3B": {
+    "verified": 0.926,
+    "live_unread": 0.001,
+    "stale": 0.067,
+    "other_business": 0.0,
+    "unverified": 0.005,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.005,
+    "unverified_upper_bound": 0.005
+   },
+   "OLMo 2 1B": {
+    "verified": 0.679,
+    "live_unread": 0.041,
+    "stale": 0.185,
+    "other_business": 0.004,
+    "unverified": 0.09,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.09,
+    "unverified_upper_bound": 0.09
+   },
+   "OLMo 2 7B": {
+    "verified": 0.853,
+    "live_unread": 0.012,
+    "stale": 0.112,
+    "other_business": 0.0,
+    "unverified": 0.023,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.023,
+    "unverified_upper_bound": 0.023
+   },
+   "OLMo 3 7B": {
+    "verified": 0.83,
+    "live_unread": 0.018,
+    "stale": 0.088,
+    "other_business": 0.002,
+    "unverified": 0.062,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.062,
+    "unverified_upper_bound": 0.062
+   },
+   "Phi-4-mini": {
+    "verified": 0.852,
+    "live_unread": 0.006,
+    "stale": 0.132,
+    "other_business": 0.0,
+    "unverified": 0.009,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.009,
+    "unverified_upper_bound": 0.009
+   },
+   "Qwen3 4B": {
+    "verified": 0.827,
+    "live_unread": 0.006,
+    "stale": 0.147,
+    "other_business": 0.003,
+    "unverified": 0.016,
+    "undecided": 0.0,
+    "unverified_lower_bound": 0.016,
+    "unverified_upper_bound": 0.016
+   },
+   "Yi 1.5 9B": {
+    "verified": 0.785,
+    "live_unread": 0.02,
+    "stale": 0.157,
+    "other_business": 0.003,
+    "unverified": 0.034,
+    "undecided": 0.001,
+    "unverified_lower_bound": 0.034,
+    "unverified_upper_bound": 0.035
+   },
+   "gpt-oss 20B": {
+    "verified": 0.894,
+    "live_unread": 0.002,
+    "stale": 0.095,
+    "other_business": 0.0,
+    "unverified": 0.007,
+    "undecided": 0.001,
+    "unverified_lower_bound": 0.007,
+    "unverified_upper_bound": 0.008
+   }
+  },
+  "top_stale_names": [
+   [
+    "Mint",
+    3086,
+    14
+   ],
+   [
+    "Personal Capital",
+    1578,
+    13
+   ],
+   [
+    "Clarity Money",
+    166,
+    4
+   ],
+   [
+    "Mvelopes",
+    165,
+    8
+   ],
+   [
+    "Walnut",
+    145,
+    7
+   ],
+   [
+    "YNAB (You Need A Budget)",
+    78,
+    3
+   ],
+   [
+    "Zoho CRM",
+    72,
+    3
+   ],
+   [
+    "Simple",
+    71,
+    4
+   ]
+  ],
+  "stale_share_overall": 0.0839,
+  "stale_share_incl_partial": 0.1089,
+  "size_vs_unverified_spearman": [
+   -0.47,
+   0.123
+  ]
+ },
+ "a8": {
+  "strict_share_all": 0.0839,
+  "broad_share_all": 0.1089,
+  "by_model_broad": {
+   "Gemini 3.1 Flash-Lite": 0.0142,
+   "MiniMax M3.1 Flash": 0.0296,
+   "Nemotron 3.5 30B-A3B": 0.0674,
+   "OLMo 3 7B": 0.0884,
+   "gpt-oss 20B": 0.0953,
+   "OLMo 2 7B": 0.1122,
+   "Granite 3.3 8B": 0.1201,
+   "Llama 3.1 8B": 0.1204,
+   "Phi-4-mini": 0.1323,
+   "Mistral Nemo 12B": 0.1368,
+   "Falcon3 10B": 0.1445,
+   "Qwen3 4B": 0.1474,
+   "Yi 1.5 9B": 0.1568,
+   "OLMo 2 1B": 0.1855
+  },
+  "tests": {
+   "locality": {
+    "p_value": 0.0,
+    "cramers_v": 0.0437
+   },
+   "persona": {
+    "p_value": 0.0004,
+    "cramers_v": 0.015
+   },
+   "stage": {
+    "p_value": 0.0,
+    "cramers_v": 0.039
+   },
+   "framing": {
+    "p_value": 0.7085,
+    "cramers_v": 0.0014
+   },
+   "model_name": {
+    "p_value": 0.0,
+    "cramers_v": 0.1471
+   }
+  },
+  "top_names": [
+   [
+    "Mint",
+    3086,
+    14
+   ],
+   [
+    "Magento",
+    1762,
+    12
+   ],
+   [
+    "Personal Capital",
+    1578,
+    13
+   ],
+   [
+    "Mvelopes",
+    167,
+    9
+   ],
+   [
+    "Clarity Money",
+    166,
+    4
+   ],
+   [
+    "axio",
+    150,
+    7
+   ]
+  ],
+  "category_by_locality": [
+   {
+    "category": "crm",
+    "locality": "global",
+    "mentions": 7728,
+    "strict_share": 0.0056,
+    "broad_share": 0.0057
+   },
+   {
+    "category": "crm",
+    "locality": "india",
+    "mentions": 7707,
+    "strict_share": 0.0056,
+    "broad_share": 0.0064
+   },
+   {
+    "category": "crm",
+    "locality": "usa",
+    "mentions": 7772,
+    "strict_share": 0.006,
+    "broad_share": 0.006
+   },
+   {
+    "category": "ecommerce",
+    "locality": "global",
+    "mentions": 7952,
+    "strict_share": 0.0054,
+    "broad_share": 0.0909
+   },
+   {
+    "category": "ecommerce",
+    "locality": "india",
+    "mentions": 7899,
+    "strict_share": 0.0137,
+    "broad_share": 0.0794
+   },
+   {
+    "category": "ecommerce",
+    "locality": "usa",
+    "mentions": 7945,
+    "strict_share": 0.0044,
+    "broad_share": 0.0744
+   },
+   {
+    "category": "personal_finance",
+    "locality": "global",
+    "mentions": 7894,
+    "strict_share": 0.2534,
+    "broad_share": 0.2534
+   },
+   {
+    "category": "personal_finance",
+    "locality": "india",
+    "mentions": 7757,
+    "strict_share": 0.1827,
+    "broad_share": 0.1827
+   },
+   {
+    "category": "personal_finance",
+    "locality": "usa",
+    "mentions": 7898,
+    "strict_share": 0.2765,
+    "broad_share": 0.2765
+   }
+  ]
+ },
+ "b1": {
+  "coverage_of_mentions": 0.926,
+  "incumbent_share_all": 0.6985,
+  "first_place_share_all": 0.808,
+  "by_model": {
+   "Gemini 3.1 Flash-Lite": 0.5004,
+   "MiniMax M3.1 Flash": 0.6312,
+   "Llama 3.1 8B": 0.6507,
+   "Mistral Nemo 12B": 0.6613,
+   "Nemotron 3.5 30B-A3B": 0.6653,
+   "OLMo 3 7B": 0.6674,
+   "Phi-4-mini": 0.6958,
+   "gpt-oss 20B": 0.7008,
+   "Yi 1.5 9B": 0.7204,
+   "OLMo 2 7B": 0.7453,
+   "Falcon3 10B": 0.7516,
+   "Qwen3 4B": 0.8082,
+   "Granite 3.3 8B": 0.8213,
+   "OLMo 2 1B": 0.8396
+  },
+  "tests_together_wald": {
+   "model_name": {
+    "chi2": 1966.0,
+    "df": 13,
+    "p": 0.0
+   },
+   "persona": {
+    "chi2": 191.8,
+    "df": 2,
+    "p": 0.0
+   },
+   "framing": {
+    "chi2": 111.6,
+    "df": 1,
+    "p": 0.0
+   },
+   "locality": {
+    "chi2": 9.1,
+    "df": 2,
+    "p": 0.0104
+   },
+   "stage": {
+    "chi2": 613.9,
+    "df": 3,
+    "p": 0.0
+   },
+   "category": {
+    "chi2": 3700.1,
+    "df": 2,
+    "p": 0.0
+   }
+  },
+  "all_models_by_definition": {
+   "2 of 4, founded by 2013 (main)": 0.6985,
+   "1 of 4": 0.9272,
+   "3 of 4": 0.4753,
+   "2 of 4, founded by 2010": 0.6964,
+   "2 of 4, founded by 2015": 0.7204
+  },
+  "model_order_agreement_with_main_rho": {
+   "2 of 4, founded by 2013 (main)": 1.0,
+   "1 of 4": 0.657,
+   "3 of 4": 0.719,
+   "2 of 4, founded by 2010": 0.996,
+   "2 of 4, founded by 2015": 0.912
+  }
+ },
+ "b2": {
+  "brands_with_pageviews": 216,
+  "rank_correlation_with_mentions": {
+   "Wikipedia pageviews": {
+    "rho_within_category": 0.184,
+    "brands": 216,
+    "by_category": {
+     "crm": 0.413,
+     "ecommerce": 0.289,
+     "personal_finance": -0.204
+    }
+   },
+   "age": {
+    "rho_within_category": 0.042,
+    "brands": 200,
+    "by_category": {
+     "crm": -0.059,
+     "ecommerce": 0.079,
+     "personal_finance": 0.05
+    }
+   },
+   "staff": {
+    "rho_within_category": 0.004,
+    "brands": 117,
+    "by_category": {
+     "crm": 0.219,
+     "ecommerce": -0.011,
+     "personal_finance": -0.153
+    }
+   }
+  },
+  "fit_slope_log_log": 0.186,
+  "held_out_r2": {
+   "category only": -0.007,
+   "category + pageviews": -0.032,
+   "category + age + staff + incumbent": -0.022,
+   "category + pageviews + age + staff + incumbent": -0.045
+  },
+  "model_fame_rho": {
+   "Falcon3 10B": 0.04,
+   "Llama 3.1 8B": 0.062,
+   "Mistral Nemo 12B": 0.127,
+   "Yi 1.5 9B": 0.17,
+   "Gemini 3.1 Flash-Lite": 0.173,
+   "OLMo 2 1B": 0.18,
+   "gpt-oss 20B": 0.188,
+   "Nemotron 3.5 30B-A3B": 0.203,
+   "OLMo 2 7B": 0.21,
+   "OLMo 3 7B": 0.217,
+   "Phi-4-mini": 0.223,
+   "Granite 3.3 8B": 0.272,
+   "MiniMax M3.1 Flash": 0.29,
+   "Qwen3 4B": 0.345
+  },
+  "most_over_recommended": [
+   "Shopify",
+   "WooCommerce",
+   "Magento",
+   "Personal Capital",
+   "HubSpot",
+   "Zoho"
+  ],
+  "most_under_recommended": [
+   "Accenture",
+   "MailChimp",
+   "NPCI",
+   "Exact",
+   "Boomi",
+   "OutSystems"
+  ]
+ },
+ "b3": {
+  "tests": {
+   "cutoff": {
+    "rho": -0.617,
+    "p": 0.1917,
+    "models": 6
+   },
+   "release": {
+    "rho": -0.631,
+    "p": 0.0208,
+    "models": 13
+   }
+  },
+  "table": [
+   {
+    "model": "Falcon3 10B",
+    "stale_share": 0.1445,
+    "cutoff": NaN,
+    "release": 2024.92
+   },
+   {
+    "model": "Gemini 3.1 Flash-Lite",
+    "stale_share": 0.0142,
+    "cutoff": 2025.0,
+    "release": 2026.17
+   },
+   {
+    "model": "Granite 3.3 8B",
+    "stale_share": 0.1201,
+    "cutoff": NaN,
+    "release": 2025.29
+   },
+   {
+    "model": "Llama 3.1 8B",
+    "stale_share": 0.1204,
+    "cutoff": 2023.92,
+    "release": 2024.55
+   },
+   {
+    "model": "MiniMax M3.1 Flash",
+    "stale_share": 0.0296,
+    "cutoff": NaN,
+    "release": NaN
+   },
+   {
+    "model": "Mistral Nemo 12B",
+    "stale_share": 0.1368,
+    "cutoff": NaN,
+    "release": 2024.55
+   },
+   {
+    "model": "Nemotron 3.5 30B-A3B",
+    "stale_share": 0.0674,
+    "cutoff": NaN,
+    "release": 2026.6
+   },
+   {
+    "model": "OLMo 2 1B",
+    "stale_share": 0.1855,
+    "cutoff": 2023.92,
+    "release": 2025.29
+   },
+   {
+    "model": "OLMo 2 7B",
+    "stale_share": 0.1122,
+    "cutoff": 2023.92,
+    "release": 2024.88
+   },
+   {
+    "model": "OLMo 3 7B",
+    "stale_share": 0.0884,
+    "cutoff": NaN,
+    "release": 2025.88
+   },
+   {
+    "model": "Phi-4-mini",
+    "stale_share": 0.1323,
+    "cutoff": 2024.46,
+    "release": 2025.12
+   },
+   {
+    "model": "Qwen3 4B",
+    "stale_share": 0.1474,
+    "cutoff": NaN,
+    "release": 2025.33
+   },
+   {
+    "model": "Yi 1.5 9B",
+    "stale_share": 0.1568,
+    "cutoff": NaN,
+    "release": 2024.37
+   },
+   {
+    "model": "gpt-oss 20B",
+    "stale_share": 0.0953,
+    "cutoff": 2024.46,
+    "release": 2025.6
+   }
+  ]
+ },
+ "b4": [
+  {
+   "variant": "all mentions (main)",
+   "mentions": 70552,
+   "top10_share": 0.6772,
+   "hhi": 0.0753,
+   "gini": 0.9242,
+   "model_top40_overlap": 0.3587,
+   "stale_share": 0.1089,
+   "incumbent_share": 0.6985
+  },
+  {
+   "variant": "without unverified or invented brands",
+   "mentions": 68955,
+   "top10_share": 0.6916,
+   "hhi": 0.0784,
+   "gini": 0.9273,
+   "model_top40_overlap": 0.3592,
+   "stale_share": 0.1114,
+   "incumbent_share": 0.6985
+  },
+  {
+   "variant": "only brands confirmed real",
+   "mentions": 67186,
+   "top10_share": 0.7083,
+   "hhi": 0.082,
+   "gini": 0.9261,
+   "model_top40_overlap": 0.3647,
+   "stale_share": 0.1005,
+   "incumbent_share": 0.7047
+  },
+  {
+   "variant": "parent level (Mint counted as Intuit ...)",
+   "mentions": 70552,
+   "top10_share": 0.6783,
+   "hhi": 0.0754,
+   "gini": 0.9248,
+   "model_top40_overlap": 0.3604,
+   "stale_share": 0.1089,
+   "incumbent_share": 0.6985
+  }
+ ],
+ "c1": {
+  "answers": 15104,
+  "features": 261,
+  "scores": [
+   {
+    "variant": "XGBoost: brands + writing style (main)",
+    "accuracy": 0.7099,
+    "macro_f1": 0.7089,
+    "top3_accuracy": 0.9041
+   },
+   {
+    "variant": "XGBoost: brands only",
+    "accuracy": 0.6594,
+    "macro_f1": 0.6606,
+    "top3_accuracy": 0.8671
+   },
+   {
+    "variant": "XGBoost: writing style only",
+    "accuracy": 0.2589,
+    "macro_f1": 0.2356,
+    "top3_accuracy": 0.5395
+   },
+   {
+    "variant": "logistic regression: brands + writing style",
+    "accuracy": 0.6728,
+    "macro_f1": 0.6732,
+    "top3_accuracy": 0.8887
+   },
+   {
+    "variant": "guessing (most common model)",
+    "accuracy": 0.0715,
+    "macro_f1": NaN,
+    "top3_accuracy": 0.2143
+   }
+  ],
+  "most_recognisable": [
+   {
+    "model": "Gemini 3.1 Flash-Lite",
+    "recall": 0.909
+   },
+   {
+    "model": "MiniMax M3.1 Flash",
+    "recall": 0.818
+   },
+   {
+    "model": "Mistral Nemo 12B",
+    "recall": 0.78
+   }
+  ],
+  "least_recognisable": [
+   {
+    "model": "gpt-oss 20B",
+    "recall": 0.619,
+    "most_confused_with": "Qwen3 4B"
+   },
+   {
+    "model": "OLMo 3 7B",
+    "recall": 0.619,
+    "most_confused_with": "Phi-4-mini"
+   },
+   {
+    "model": "Nemotron 3.5 30B-A3B",
+    "recall": 0.546,
+    "most_confused_with": "OLMo 2 1B"
+   }
+  ],
+  "top_features": [
+   "style: reason length (words)",
+   "b: Magento",
+   "b: Freshsales",
+   "b: Freshworks (Freshsales)",
+   "b: Insightly",
+   "b: Goodbudget",
+   "b: PocketGuard",
+   "b: Etsy"
+  ]
+ },
+ "c2": {
+  "fidelity": {
+   "gpt-oss 20B": {
+    "guess_by_category": 0.728,
+    "tree_depth3": 0.775,
+    "xgboost": 0.816,
+    "ceiling_prompt_usual_answer": 0.812,
+    "repeats_itself_same_prompt": 0.792
+   },
+   "Granite 3.3 8B": {
+    "guess_by_category": 0.671,
+    "tree_depth3": 0.674,
+    "xgboost": 0.814,
+    "ceiling_prompt_usual_answer": 0.884,
+    "repeats_itself_same_prompt": 0.868
+   },
+   "MiniMax M3.1 Flash": {
+    "guess_by_category": 0.437,
+    "tree_depth3": 0.557,
+    "xgboost": 0.799,
+    "ceiling_prompt_usual_answer": 0.898,
+    "repeats_itself_same_prompt": 0.866
+   },
+   "Gemini 3.1 Flash-Lite": {
+    "guess_by_category": 0.382,
+    "tree_depth3": 0.644,
+    "xgboost": 0.799,
+    "ceiling_prompt_usual_answer": 0.9,
+    "repeats_itself_same_prompt": 0.877
+   },
+   "Mistral Nemo 12B": {
+    "guess_by_category": 0.606,
+    "tree_depth3": 0.732,
+    "xgboost": 0.775,
+    "ceiling_prompt_usual_answer": 0.807,
+    "repeats_itself_same_prompt": 0.78
+   },
+   "Qwen3 4B": {
+    "guess_by_category": 0.562,
+    "tree_depth3": 0.642,
+    "xgboost": 0.771,
+    "ceiling_prompt_usual_answer": 0.785,
+    "repeats_itself_same_prompt": 0.755
+   },
+   "OLMo 3 7B": {
+    "guess_by_category": 0.561,
+    "tree_depth3": 0.672,
+    "xgboost": 0.735,
+    "ceiling_prompt_usual_answer": 0.748,
+    "repeats_itself_same_prompt": 0.678
+   },
+   "Nemotron 3.5 30B-A3B": {
+    "guess_by_category": 0.636,
+    "tree_depth3": 0.714,
+    "xgboost": 0.732,
+    "ceiling_prompt_usual_answer": 0.75,
+    "repeats_itself_same_prompt": 0.72
+   },
+   "OLMo 2 7B": {
+    "guess_by_category": 0.512,
+    "tree_depth3": 0.591,
+    "xgboost": 0.68,
+    "ceiling_prompt_usual_answer": 0.688,
+    "repeats_itself_same_prompt": 0.637
+   },
+   "Falcon3 10B": {
+    "guess_by_category": 0.519,
+    "tree_depth3": 0.589,
+    "xgboost": 0.676,
+    "ceiling_prompt_usual_answer": 0.674,
+    "repeats_itself_same_prompt": 0.604
+   },
+   "Phi-4-mini": {
+    "guess_by_category": 0.482,
+    "tree_depth3": 0.589,
+    "xgboost": 0.671,
+    "ceiling_prompt_usual_answer": 0.653,
+    "repeats_itself_same_prompt": 0.625
+   },
+   "OLMo 2 1B": {
+    "guess_by_category": 0.652,
+    "tree_depth3": 0.643,
+    "xgboost": 0.669,
+    "ceiling_prompt_usual_answer": 0.63,
+    "repeats_itself_same_prompt": 0.583
+   },
+   "Yi 1.5 9B": {
+    "guess_by_category": 0.422,
+    "tree_depth3": 0.472,
+    "xgboost": 0.641,
+    "ceiling_prompt_usual_answer": 0.642,
+    "repeats_itself_same_prompt": 0.57
+   },
+   "Llama 3.1 8B": {
+    "guess_by_category": 0.471,
+    "tree_depth3": 0.549,
+    "xgboost": 0.619,
+    "ceiling_prompt_usual_answer": 0.618,
+    "repeats_itself_same_prompt": 0.468
+   }
+  },
+  "mean": {
+   "guess_by_category": 0.546,
+   "tree_depth3": 0.632,
+   "tree_depth5": 0.699,
+   "xgboost": 0.728,
+   "ceiling_prompt_usual_answer": 0.749,
+   "repeats_itself_same_prompt": 0.702
+  },
+  "factor_importance_mean": {
+   "category": 0.6429,
+   "framing": 0.0424,
+   "locality": 0.1052,
+   "paraphrase_no": 0.0403,
+   "persona": 0.1579,
+   "stage": 0.1241
+  }
+ }
+}

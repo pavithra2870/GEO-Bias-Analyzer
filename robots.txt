@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pavithra2870.github.io/GEO-Bias-Analyzer/sitemap.xml

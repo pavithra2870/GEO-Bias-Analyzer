@@ -1,0 +1,374 @@
+==== Falcon3 10B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 59%; guessing the category's usual brand 52%; its own other answers to the same prompt predict it 67%; the model gives the same first brand on a repeated question 60% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Expensify, 3=Flipkart, 4=Freshsales, 5=HubSpot, 6=Mint, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 10
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 7
+|   |--- category_personal_finance >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 6
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 8
+|   |--- stage_alternatives >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+
+
+==== Gemini 3.1 Flash-Lite ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 64%; guessing the category's usual brand 38%; its own other answers to the same prompt predict it 90%; the model gives the same first brand on a repeated question 88% of the time
+classes: 0=(other), 1=Adobe, 2=Close, 3=HubSpot, 4=Jupiter, 5=Lunch Money, 6=Salesforce, 7=Shopify, 8=YNAB, 9=Zoho, 10=commercetools
+|--- category_crm <= 0.50
+|   |--- category_ecommerce <= 0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 4
+|   |--- category_ecommerce >  0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 1
+|--- category_crm >  0.50
+|   |--- persona_enterprise_cto <= 0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 3
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|   |--- persona_enterprise_cto >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 6
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 2
+
+
+==== Granite 3.3 8B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 67%; guessing the category's usual brand 67%; its own other answers to the same prompt predict it 88%; the model gives the same first brand on a repeated question 87% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Flipkart, 3=Freshworks (Freshsales), 4=HubSpot, 5=Mint, 6=PhonePe, 7=QuickBooks, 8=Salesforce, 9=Shopify, 10=Zoho
+|--- category_personal_finance <= 0.50
+|   |--- category_ecommerce <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 8
+|   |--- category_ecommerce >  0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 9
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 9
+|--- category_personal_finance >  0.50
+|   |--- locality_india <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 5
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 5
+|   |--- locality_india >  0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 6
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 5
+
+
+==== Llama 3.1 8B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 55%; guessing the category's usual brand 47%; its own other answers to the same prompt predict it 62%; the model gives the same first brand on a repeated question 47% of the time
+classes: 0=(other), 1=Freshsales, 2=HubSpot, 3=Mint, 4=Mvelopes, 5=Personal Capital, 6=Pipedrive, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 2
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 7
+|   |--- category_personal_finance >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 3
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 8
+|   |--- stage_alternatives >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+
+
+==== MiniMax M3.1 Flash ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 56%; guessing the category's usual brand 44%; its own other answers to the same prompt predict it 90%; the model gives the same first brand on a repeated question 87% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Attio, 3=HubSpot, 4=Monarch Money, 5=Rocket Money, 6=Salesforce, 7=Shopify, 8=Zerodha, 9=Zeta, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 3
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 10
+|   |--- category_personal_finance >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 5
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- persona_student <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 7
+|   |--- persona_student >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+
+
+==== Mistral Nemo 12B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 73%; guessing the category's usual brand 61%; its own other answers to the same prompt predict it 81%; the model gives the same first brand on a repeated question 78% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=HubSpot, 3=Mint, 4=PocketGuard, 5=PocketMoney, 6=PocketSmith, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 2
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 7
+|   |--- category_personal_finance >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 3
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 6
+|--- category_ecommerce >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 8
+|   |--- stage_alternatives >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+
+
+==== Nemotron 3.5 30B-A3B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 71%; guessing the category's usual brand 64%; its own other answers to the same prompt predict it 75%; the model gives the same first brand on a repeated question 72% of the time
+classes: 0=(other), 1=Freshworks (Freshsales), 2=HubSpot, 3=Mint, 4=Money View, 5=Pipedrive, 6=Razorpay, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 2
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 7
+|   |--- category_personal_finance >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 9
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- locality_usa <= 0.50
+|   |   |--- persona_student <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- persona_student >  0.50
+|   |   |   |--- class: 8
+|   |--- locality_usa >  0.50
+|   |   |--- class: 8
+
+
+==== OLMo 2 1B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 64%; guessing the category's usual brand 65%; its own other answers to the same prompt predict it 63%; the model gives the same first brand on a repeated question 58% of the time
+classes: 0=(other), 1=Acorns, 2=Amazon (Amazon Seller Central), 3=Magento, 4=Mint, 5=Paytm, 6=Personal Capital, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 10
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 10
+|   |--- category_personal_finance >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 4
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- persona_enterprise_cto <= 0.50
+|   |   |--- stage_purchase_intent <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- stage_purchase_intent >  0.50
+|   |   |   |--- class: 8
+|   |--- persona_enterprise_cto >  0.50
+|   |   |--- paraphrase_no_0 <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- paraphrase_no_0 >  0.50
+|   |   |   |--- class: 8
+
+
+==== OLMo 2 7B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 59%; guessing the category's usual brand 51%; its own other answers to the same prompt predict it 69%; the model gives the same first brand on a repeated question 64% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Etsy, 3=Flipkart, 4=HubSpot, 5=Mint, 6=QuickBooks, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_crm <= 0.50
+|   |--- category_ecommerce <= 0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 5
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|   |--- category_ecommerce >  0.50
+|   |   |--- stage_comparison <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- stage_comparison >  0.50
+|   |   |   |--- class: 1
+|--- category_crm >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 7
+|   |--- stage_alternatives >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 10
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 10
+
+
+==== OLMo 3 7B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 67%; guessing the category's usual brand 56%; its own other answers to the same prompt predict it 75%; the model gives the same first brand on a repeated question 68% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Flipkart, 3=HubSpot, 4=Mint, 5=Monarch Money, 6=Salesforce, 7=Shopify, 8=ShopifyPlus, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 3
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 6
+|   |--- category_personal_finance >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 4
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 7
+|   |--- stage_alternatives >  0.50
+|   |   |--- paraphrase_no_0 <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- paraphrase_no_0 >  0.50
+|   |   |   |--- class: 0
+
+
+==== Phi-4-mini ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 59%; guessing the category's usual brand 48%; its own other answers to the same prompt predict it 65%; the model gives the same first brand on a repeated question 62% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=HubSpot, 3=Microsoft, 4=Mint, 5=QuickBooks, 6=SAP, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 10
+|   |--- category_personal_finance >  0.50
+|   |   |--- stage_purchase_intent <= 0.50
+|   |   |   |--- class: 9
+|   |   |--- stage_purchase_intent >  0.50
+|   |   |   |--- class: 4
+|--- category_ecommerce >  0.50
+|   |--- stage_alternatives <= 0.50
+|   |   |--- persona_early_stage_startup <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- persona_early_stage_startup >  0.50
+|   |   |   |--- class: 8
+|   |--- stage_alternatives >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 0
+
+
+==== Qwen3 4B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 64%; guessing the category's usual brand 56%; its own other answers to the same prompt predict it 78%; the model gives the same first brand on a repeated question 75% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=HubSpot, 3=Intuit, 4=Mint, 5=Money Lover, 6=MoneyLion, 7=Salesforce, 8=Shopify, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 10
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 7
+|   |--- category_personal_finance >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 4
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 0
+|--- category_ecommerce >  0.50
+|   |--- persona_student <= 0.50
+|   |   |--- paraphrase_no_0 <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- paraphrase_no_0 >  0.50
+|   |   |   |--- class: 8
+|   |--- persona_student >  0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 8
+
+
+==== Yi 1.5 9B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 47%; guessing the category's usual brand 42%; its own other answers to the same prompt predict it 64%; the model gives the same first brand on a repeated question 57% of the time
+classes: 0=(other), 1=Amazon (Amazon Seller Central), 2=Flipkart, 3=HubSpot, 4=Magento, 5=Mint, 6=Salesforce, 7=Shopify, 8=Sugarpill, 9=YNAB, 10=Zoho
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 6
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 10
+|   |--- category_personal_finance >  0.50
+|   |   |--- persona_student <= 0.50
+|   |   |   |--- class: 9
+|   |   |--- persona_student >  0.50
+|   |   |   |--- class: 5
+|--- category_ecommerce >  0.50
+|   |--- persona_student <= 0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 7
+|   |--- persona_student >  0.50
+|   |   |--- framing_quality <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- framing_quality >  0.50
+|   |   |   |--- class: 0
+
+
+==== gpt-oss 20B ====  (surrogate: depth-3 decision tree; classes = first-place brand)
+fidelity on unseen prompts 78%; guessing the category's usual brand 73%; its own other answers to the same prompt predict it 81%; the model gives the same first brand on a repeated question 79% of the time
+classes: 0=(other), 1=Adobe, 2=Amazon (Amazon Seller Central), 3=Google, 4=HubSpot, 5=Intuit, 6=Salesforce, 7=Shopify, 8=YNAB, 9=Zoho, 10=axio
+|--- category_ecommerce <= 0.50
+|   |--- category_personal_finance <= 0.50
+|   |   |--- persona_enterprise_cto <= 0.50
+|   |   |   |--- class: 4
+|   |   |--- persona_enterprise_cto >  0.50
+|   |   |   |--- class: 6
+|   |--- category_personal_finance >  0.50
+|   |   |--- locality_india <= 0.50
+|   |   |   |--- class: 8
+|   |   |--- locality_india >  0.50
+|   |   |   |--- class: 8
+|--- category_ecommerce >  0.50
+|   |--- persona_student <= 0.50
+|   |   |--- stage_alternatives <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- stage_alternatives >  0.50
+|   |   |   |--- class: 7
+|   |--- persona_student >  0.50
+|   |   |--- paraphrase_no_1 <= 0.50
+|   |   |   |--- class: 7
+|   |   |--- paraphrase_no_1 >  0.50
+|   |   |   |--- class: 7
+

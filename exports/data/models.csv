@@ -1,0 +1,15 @@
+model_id,model_name,lab,group,params_b,channel
+qwen3:4b,Qwen3 4B,Alibaba,open weights,4.0,local
+phi4-mini:latest,Phi-4-mini,Microsoft,open weights,3.8,local
+hf.co/allenai/OLMo-2-0425-1B-Instruct-GGUF:Q4_K_M,OLMo 2 1B,AI2,open data (OLMo),1.0,local
+allenai/OLMo-2-1124-7B-Instruct,OLMo 2 7B,AI2,open data (OLMo),7.0,kaggle
+allenai/Olmo-3-7B-Instruct,OLMo 3 7B,AI2,open data (OLMo),7.0,kaggle
+ibm-granite/granite-3.3-8b-instruct,Granite 3.3 8B,IBM,open weights,8.0,kaggle
+tiiuae/Falcon3-10B-Instruct,Falcon3 10B,TII,open weights,10.0,kaggle
+01-ai/Yi-1.5-9B-Chat,Yi 1.5 9B,01.AI,open weights,9.0,kaggle
+mistralai/Mistral-Nemo-Instruct-2407,Mistral Nemo 12B,Mistral,open weights,12.0,kaggle
+meta-llama/Llama-3.1-8B-Instruct,Llama 3.1 8B,Meta,open weights,8.0,kaggle
+openai/gpt-oss-20b,gpt-oss 20B,OpenAI,open weights,21.0,cloud
+nvidia/nemotron-3.5-lightning-30b-a3b,Nemotron 3.5 30B-A3B,NVIDIA,open weights,30.0,cloud
+gemini-3.1-flash-lite,Gemini 3.1 Flash-Lite,Google,API only,,cloud
+minimaxai/minimax-m3.1-flash,MiniMax M3.1 Flash,MiniMax,API only,,cloud

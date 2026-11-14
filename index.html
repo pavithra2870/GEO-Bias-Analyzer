@@ -3,766 +3,519 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<!-- ═══ SEO: Core ═══════════════════════════════════════════════════════════ -->
-<title>The Algorithmic Moat – LLM Brand Bias Research | GEO &amp; Share of Model</title>
-<meta name="description" content="End-to-end research pipeline quantifying commercial bias in Large Language Model brand recommendations using Share of Model (SoM), SHAP explainable AI, and counterfactual GEO recipes. Covers GEO strategy, incumbent bias, and AI fairness.">
-<meta name="keywords" content="GEO, Generative Engine Optimization, LLM bias, algorithmic moat, Share of Model, SoM, SHAP, AI fairness, brand recommendations, incumbent bias, AI discovery, explainable AI, counterfactual XAI, LLM research, AI bias research">
-<meta name="author" content="GEO Research Project">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="theme-color" content="#102e55">
-<link rel="canonical" href="https://yourdomain.com/">
-
-<!-- ═══ SEO: Favicon ════════════════════════════════════════════════════════ -->
+<title>Who Do AI Assistants Really Recommend? | GEO-Bias Analyzer</title>
+<meta name="description" content="I asked 14 AI models 15,000 questions and tracked 70,552 brand mentions: who wins, which products are retired, and how big companies dominate.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="GEO-Bias Analyzer">
+<link rel="canonical" href="https://pavithra2870.github.io/GEO-Bias-Analyzer/">
+<meta name="theme-color" content="#e7f4f8">
 <link rel="icon" href="icon.ico" type="image/x-icon">
-<link rel="shortcut icon" href="icon.ico" type="image/x-icon">
-
-<!-- ═══ SEO: Open Graph (LinkedIn / Facebook shares) ═══════════════════════ -->
-<meta property="og:site_name" content="The Algorithmic Moat">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The Algorithmic Moat – Who Gets Surfaced When AI Becomes the Concierge?">
-<meta property="og:description" content="Research pipeline quantifying commercial incumbency bias in LLM brand recommendations. 2,376 audit records, 7 models, 33+ SHAP features.">
-<meta property="og:url" content="https://yourdomain.com/">
-<meta property="article:section" content="AI Research">
-<meta property="article:tag" content="GEO, LLM Bias, SHAP, AI Fairness, Generative Engine Optimization">
-
-<!-- ═══ SEO: Twitter Card ════════════════════════════════════════════════════ -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The Algorithmic Moat | LLM Brand Bias Research">
-<meta name="twitter:description" content="Measuring LLM brand recommendation bias with Share of Model, SHAP XAI, counterfactual GEO recipes,.">
-
-<!-- ═══ Fonts: DM Sans ══════════════════════════════════════════════════════ -->
+<meta property="og:site_name" content="GEO-Bias Analyzer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Who Do AI Assistants Really Recommend?">
+<meta property="og:description" content="14 AI models, 15,104 answers, 70,552 brand mentions: who wins, which products are retired, and how big companies dominate.">
+<meta property="og:url" content="https://pavithra2870.github.io/GEO-Bias-Analyzer/">
+<meta property="og:image" content="https://pavithra2870.github.io/GEO-Bias-Analyzer/docs/images/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who do AI assistants really recommend? 14 models, 70,552 brand mentions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Do AI Assistants Really Recommend?">
+<meta name="twitter:description" content="14 AI models, 70,552 brand mentions: who wins, which products are retired, and how big companies dominate.">
+<meta name="twitter:image" content="https://pavithra2870.github.io/GEO-Bias-Analyzer/docs/images/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Who Do AI Assistants Really Recommend?","description":"An audit of 14 AI models and 70,552 brand mentions: concentration, retired products still recommended, incumbent bias and model fingerprints.","image":"https://pavithra2870.github.io/GEO-Bias-Analyzer/docs/images/social.png","datePublished":"2026-11-14","dateModified":"2026-11-14","author":{"@type":"Person","name":"pavithra2870","url":"https://github.com/pavithra2870"},"mainEntityOfPage":"https://pavithra2870.github.io/GEO-Bias-Analyzer/","isBasedOn":"https://github.com/pavithra2870/GEO-Bias-Analyzer","about":["AI recommendations","Generative engine optimization","Brand bias in language models"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet">
-
-<!-- ═══ SEO: JSON-LD Structured Data ════════════════════════════════════════ -->
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "The Algorithmic Moat: Quantifying Commercial Bias in LLM Brand Recommendations",
-    "description": "End-to-end research pipeline quantifying commercial incumbency bias in Large Language Model brand recommendations using Share of Model (SoM), and SHAP explainable AI.",
-    "url": "https://yourdomain.com/",
-    "keywords": ["GEO", "LLM bias", "Share of Model", "SHAP", "AI fairness", "Generative Engine Optimization", "incumbent bias", "explainable AI"],
-    "about": [
-      {"@type": "Thing", "name": "Generative Engine Optimization"},
-      {"@type": "Thing", "name": "Algorithmic Bias"},
-      {"@type": "Thing", "name": "Explainable AI"},
-      {"@type": "Thing", "name": "Large Language Models"}
-    ],
-    "educationalLevel": "Graduate",
-    "inLanguage": "en"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Research", "item": "https://yourdomain.com/"},
-      {"@type": "ListItem", "position": 2, "name": "The Algorithmic Moat", "item": "https://yourdomain.com/"}
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    "name": "GEO Bias LLM Audit Dataset",
-    "description": "2,376 LLM audit records across 7 models with 33+ brand metadata features for Share of Model analysis",
-    "url": "https://yourdomain.com/",
-    "variableMeasured": ["Share of Model", "Brand Visibility", "SHAP Feature Importance"]
-  }
-]
-</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* ─── TOKENS ───────────────────────────────────────────────────────────────── */
-:root{
-  --ink:#0e1f35;--muted:#5a6e84;--navy:#102e55;
-  --teal:#0b7a74;--teal-lt:#e4f5f4;
-  --paper:#f6f8fb;--white:#fff;--line:#d8e2ed;
-  --gold:#c47c1e;--gold-lt:#fdf5e6;
-  --red:#ae3939;--red-lt:#fdf0f0;
-  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:var(--teal);text-decoration:none}
-a:hover{text-decoration:underline}
-.shell{max-width:1160px;margin:auto;padding:0 32px}
-section{padding:88px 0}
-.alt{background:#f0f4f9}
-.dark{background:var(--ink);color:#d6e2f0}
-
-/* ─── NAV ──────────────────────────────────────────────────────────────────── */
-.nav{position:sticky;top:0;z-index:100;background:rgba(246,248,251,.96);
-  border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav .shell{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:24px}
-.brand{font-weight:900;letter-spacing:-.04em;font-size:.95rem}
-.brand em{font-style:normal;color:var(--teal)}
-.nav-links a{color:var(--muted);font-size:.84rem;font-weight:500;margin-left:20px}
-.nav-links a:hover{color:var(--navy);text-decoration:none}
-
-/* ─── HERO ─────────────────────────────────────────────────────────────────── */
-.hero{background:var(--navy);color:#fff;padding:96px 0 0;border-bottom:3px solid var(--teal)}
-.hero-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:end;padding-bottom:60px}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800;
-  color:#7fd6ce;margin-bottom:16px}
-.hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:.93;letter-spacing:-.065em;
-  font-weight:900;margin-bottom:26px}
-.hero h1 em{font-style:normal;color:#7fd6ce}
-.hero-lead{font-size:1.12rem;color:#c8ddf0;max-width:660px;line-height:1.65}
-.thesis-box{border-left:3px solid var(--teal);padding:18px 20px;
-  background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;
-  font-size:.98rem;color:#ddeeff;line-height:1.65;margin-bottom:24px}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);
-  border-radius:8px;padding:16px 15px}
-.hstat strong{display:block;font-size:1.9rem;letter-spacing:-.05em;line-height:1}
-.hstat small{font-size:.76rem;color:#a9c6dc;margin-top:4px;display:block}
-
-/* ─── SECTION TYPOGRAPHY ───────────────────────────────────────────────────── */
-.kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-  font-size:.7rem;color:var(--teal);margin-bottom:10px}
-.section-title{font-size:clamp(1.85rem,3.8vw,2.9rem);letter-spacing:-.05em;
-  line-height:1.06;font-weight:900;max-width:820px;margin-bottom:18px}
-.section-lead{color:var(--muted);font-size:1.04rem;max-width:750px;line-height:1.72}
-.dark .kicker{color:#7fd6ce}
-.dark .section-title{color:#fff}
-.dark .section-lead{color:#9bb8cf}
-hr{border:none;border-top:1px solid var(--line);margin:44px 0}
-
-/* ─── CARDS ─────────────────────────────────────────────────────────────────── */
-.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
-.card h3{font-size:1.08rem;margin-bottom:8px;letter-spacing:-.02em}
-.card p{color:var(--muted);font-size:.93rem;margin:0}
-.pill{display:inline-block;background:var(--teal-lt);color:var(--teal);padding:3px 9px;
-  border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.04em;
-  text-transform:uppercase;margin-bottom:10px}
-.pill.gold{background:var(--gold-lt);color:var(--gold)}
-.tag{font-family:var(--mono);font-size:.74rem;background:#e8eef6;
-  color:#3d5270;padding:2px 6px;border-radius:4px}
-
-/* ─── GRIDS ─────────────────────────────────────────────────────────────────── */
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.asymL{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
-
-/* ─── HYPOTHESES ────────────────────────────────────────────────────────────── */
-.hyp-list{list-style:none;margin-top:24px}
-.hyp-list li{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.hcode{flex-shrink:0;font-family:var(--mono);font-size:.7rem;font-weight:700;
-  background:var(--teal-lt);color:var(--teal);padding:3px 7px;border-radius:4px;margin-top:2px}
-.htext strong{display:block;font-size:.93rem;margin-bottom:3px}
-.htext p{font-size:.85rem;color:var(--muted);margin:0}
-
-/* ─── PIPELINE ──────────────────────────────────────────────────────────────── */
-.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:36px}
-.pipe{border:1px solid var(--line);border-right:none;padding:20px 16px;
-  background:var(--white);position:relative}
-.pipe:first-child{border-radius:8px 0 0 8px}
-.pipe:last-child{border-right:1px solid var(--line);border-radius:0 8px 8px 0}
-.pipe::after{content:"\2192";position:absolute;right:-10px;top:50%;
-  transform:translateY(-50%);color:var(--teal);font-size:.95rem;font-weight:700;z-index:1}
-.pipe:last-child::after{display:none}
-.pipe-n{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--teal);display:block;margin-bottom:7px}
-.pipe h4{font-size:.92rem;margin-bottom:5px}
-.pipe p{font-size:.79rem;color:var(--muted);line-height:1.5;margin:0}
-
-/* ─── METRICS ───────────────────────────────────────────────────────────────── */
-.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
-.metric{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
-.metric b{display:block;font-size:1.9rem;letter-spacing:-.05em;color:var(--navy);line-height:1}
-.metric span{font-size:.76rem;color:var(--muted);margin-top:5px;display:block}
-.metric.teal b{color:var(--teal)}
-.metric.gold b{color:var(--gold)}
-
-/* ─── BARS ──────────────────────────────────────────────────────────────────── */
-.bars{margin-top:24px}
-.brow{display:grid;grid-template-columns:120px 1fr 58px;align-items:center;
-  gap:12px;margin:10px 0;font-size:.86rem}
-.blabel{color:var(--ink);font-weight:500}
-.track{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar{height:100%;border-radius:99px}
-.bar.t{background:var(--teal)}
-.bar.g{background:var(--gold)}
-.bar.n{background:var(--navy)}
-.bval{color:var(--muted);font-family:var(--mono);font-size:.8rem;text-align:right}
-
-/* ─── DATA TABLE ────────────────────────────────────────────────────────────── */
-.dt{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:20px}
-.dt th{text-align:left;font-size:.69rem;font-weight:800;text-transform:uppercase;
-  letter-spacing:.08em;color:var(--muted);padding:9px 13px;border-bottom:2px solid var(--line)}
-.dt td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
-.dt tr:last-child td{border-bottom:none}
-.dt tr:hover td{background:var(--teal-lt)}
-
-/* ─── FINDINGS LIST ─────────────────────────────────────────────────────────── */
-.fl{list-style:none}
-.fl li{padding:13px 0;border-bottom:1px solid var(--line)}
-.fl li:last-child{border-bottom:none}
-.fl strong{display:block;font-size:.93rem;margin-bottom:2px}
-.fl span{color:var(--muted);font-size:.85rem}
-
-/* ─── EXPANDABLE IMAGES ─────────────────────────────────────────────────────── */
-/* Wrapper around each figure */
-.img-wrap{position:relative;margin:0}
-.img-wrap figure{margin:0;background:var(--white);border:1px solid var(--line);
-  border-radius:10px;overflow:hidden;position:relative}
-.img-wrap figure img{width:100%;aspect-ratio:1.7;object-fit:cover;
-  transition:opacity .2s}
-.img-wrap figcaption{padding:10px 44px 10px 14px;font-size:.81rem;color:var(--muted)}
-
-/* Expand button */
-.expand-btn{
-  position:absolute;top:10px;right:10px;
-  width:32px;height:32px;border-radius:6px;
-  background:rgba(11,122,116,.85);color:#fff;border:none;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:15px;z-index:5;transition:background .15s,transform .15s;
-  box-shadow:0 2px 8px rgba(0,0,0,.25);
-  line-height:1;
-}
-.expand-btn:hover{background:var(--teal);transform:scale(1.08)}
-.expand-btn svg{pointer-events:none}
-
-/* Image grid layouts */
-.imgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.imgrid.three{grid-template-columns:repeat(3,1fr)}
-
-/* ─── LIGHTBOX ──────────────────────────────────────────────────────────────── */
-.lightbox{
-  display:none;position:fixed;inset:0;z-index:9999;
-  background:rgba(5,15,28,.92);
-  align-items:center;justify-content:center;
-  padding:24px;backdrop-filter:blur(6px);
-}
-.lightbox.open{display:flex}
-.lightbox-inner{position:relative;max-width:92vw;max-height:90vh;
-  background:#fff;border-radius:12px;overflow:hidden;
-  box-shadow:0 32px 80px rgba(0,0,0,.6)}
-.lightbox-inner img{display:block;max-width:92vw;max-height:85vh;
-  width:auto;height:auto;object-fit:contain}
-.lightbox-cap{padding:10px 48px 12px 16px;font-size:.85rem;color:var(--muted);
-  background:#fff;border-top:1px solid var(--line)}
-.lightbox-close{
-  position:absolute;top:10px;right:10px;
-  width:34px;height:34px;border-radius:6px;
-  background:rgba(11,122,116,.9);color:#fff;border:none;cursor:pointer;
-  font-size:18px;display:flex;align-items:center;justify-content:center;
-  z-index:2;transition:background .15s;
-}
-.lightbox-close:hover{background:var(--teal)}
-
-/* ─── FEEDBACK LOOP ─────────────────────────────────────────────────────────── */
-.lgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:36px}
-.lstep{border:1px solid rgba(255,255,255,.15);border-right:none;padding:22px 16px}
-.lstep:first-child{border-radius:8px 0 0 8px}
-.lstep:last-child{border-right:1px solid rgba(255,255,255,.15);border-radius:0 8px 8px 0}
-.lstep b{color:#7fd6ce;display:block;margin-bottom:7px;font-size:.93rem}
-.lstep p{color:#9bb8cf;font-size:.83rem;margin:0}
-.lnum{font-family:var(--mono);font-size:.7rem;color:#4a7a9e;margin-bottom:4px;display:block}
-
-/* ─── NOVEL CARDS ───────────────────────────────────────────────────────────── */
-.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
-.ncard{border:1px solid var(--line);border-radius:10px;padding:24px 20px;
-  background:var(--white);border-top:3px solid var(--teal)}
-.ncard h3{font-size:.97rem;margin-bottom:9px}
-.ncard p{font-size:.85rem;color:var(--muted);margin:0}
-.ntag{font-family:var(--mono);font-size:.68rem;color:var(--teal);
-  font-weight:700;display:block;margin-bottom:7px;text-transform:uppercase}
-.nst{margin-top:13px;padding:9px 13px;border-radius:6px;font-size:.8rem}
-.nst-t{background:var(--teal-lt);color:var(--teal)}
-.nst-g{background:var(--gold-lt);color:var(--gold)}
-.nst-m{background:#f0f0f5;color:var(--muted)}
-
-/* ─── TECH STACK ────────────────────────────────────────────────────────────── */
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.tgroup h4{font-size:.76rem;font-weight:800;text-transform:uppercase;
-  letter-spacing:.1em;color:var(--muted);margin-bottom:11px}
-.titem{font-size:.85rem;color:var(--ink);padding:4px 0;border-bottom:1px solid var(--line)}
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
-.skill{background:var(--white);border:1px solid var(--line);border-radius:8px;
-  padding:12px 14px;font-size:.84rem;color:var(--ink)}
-.skill::before{content:"✓";color:var(--teal);font-weight:700;margin-right:8px}
-
-/* ─── CAVEAT BOX ────────────────────────────────────────────────────────────── */
-.cbox{border-left:4px solid var(--gold);background:var(--gold-lt);
-  padding:22px 24px;border-radius:0 10px 10px 0;margin-top:28px}
-.cbox h3{margin-bottom:9px;font-size:.97rem}
-.cbox ul{padding-left:17px;color:#5a4a2c;font-size:.88rem}
-.cbox li{margin:6px 0}
-.callout{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
-  border-radius:8px;padding:16px 18px;background:var(--white);margin-top:18px}
-.callout p{font-size:.86rem;color:var(--muted);margin:0}
-
-/* ─── REPO MAP ──────────────────────────────────────────────────────────────── */
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
-.ritem{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);
-  border-radius:8px;padding:14px 16px;background:var(--white)}
-.rpath{font-family:var(--mono);font-size:.76rem;color:var(--teal);
-  flex-shrink:0;padding-top:1px}
-.rdesc{font-size:.85rem;color:var(--muted)}
-
-/* ─── FOOTER ────────────────────────────────────────────────────────────────── */
-.footer{padding:44px 0 36px;background:#071929;color:#6a8097;font-size:.84rem}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
-.footer strong{color:#fff;display:block;margin-bottom:9px}
-.fbrand{font-weight:900;font-size:1.05rem;letter-spacing:-.04em;color:#fff;margin-bottom:7px}
-.fbrand em{font-style:normal;color:#7fd6ce}
-.fbottom{margin-top:32px;padding-top:18px;border-top:1px solid #122637;
-  color:#3d5a6e;font-size:.78rem}
-.fref{font-family:var(--mono);font-size:.73rem;color:#9bb8cf}
-
-/* ─── RESPONSIVE ────────────────────────────────────────────────────────────── */
-@media(max-width:900px){
-  .hero-wrap,.asymL,.g2,.g3,.ngrid,.tgrid,.rgrid,.fgrid{grid-template-columns:1fr}
-  .pipeline,.lgrid{grid-template-columns:1fr 1fr}
-  .mrow{grid-template-columns:1fr 1fr}
-  .nav-links{display:none}
-  .pipe::after{display:none}
-}
-@media(max-width:560px){
-  .shell{padding:0 18px}
-  section{padding:60px 0}
-  .hero{padding:68px 0 0}
-  .pipeline,.lgrid,.mrow,.imgrid{grid-template-columns:1fr}
-  .imgrid.three{grid-template-columns:1fr}
-}
+:root{--bg:#e7f4f8;--bg2:#dcefeb;--card:rgba(255,255,255,.78);--card2:#e9f3f2;--line:rgba(18,70,84,.14);--ink:#12343b;--ink2:#4b6b70;--blue:#1f7fb0;--violet:#2a93b3;--orange:#17a095;--green:#5f9a6b;--red:#16808f;--aqua:#16808f;--grad:#16808f;--onacc:#ffffff;--shadow:0 18px 40px -26px rgba(18,70,84,.35);--shot:#fcfcfb;--bandA:#d9eef5;--bandB:#d6ede6;--bandC:#e4efd9;--sand:#efe5cc}
+:root[data-theme="dark"]{--bg:#071018;--bg2:#0b1822;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);--line:rgba(160,225,240,.13);--ink:#eaf6fa;--ink2:#8fb0bd;--blue:#5cc8ff;--violet:#38bdf8;--orange:#2dd4bf;--green:#6ee7b7;--red:#22d3ee;--aqua:#22d3ee;--grad:#22d3ee;--onacc:#04222b;--shadow:0 20px 50px -24px rgba(0,0,0,.7);--shot:#fcfcfb;--bandA:transparent;--bandB:transparent;--bandC:transparent;--sand:transparent}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--blue)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bg{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+:root[data-theme="dark"] .bg{display:block}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.28}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.05rem "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--aqua);display:block}
+.links{display:flex;gap:4px;margin-left:8px}
+.links a{color:var(--ink2);text-decoration:none;font-size:.9rem;padding:6px 10px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--card)}
+.sp{flex:1}
+.seg{position:relative;display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--ink2);font:600 .86rem Inter,sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer;transition:color .25s}
+.seg button.on{color:var(--onacc)}
+.seg .pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--grad);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s}
+.icon{border:1px solid var(--line);background:var(--card);color:var(--ink);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:var(--card2)}
+.btn.pri{background:var(--aqua);border-color:transparent;color:var(--onacc)}
+.btn.pri:hover{background:var(--blue)}
+.btn.sm{padding:8px 14px;font-size:.85rem;border-radius:10px}
+/* hero */
+.hero{padding:84px 0 24px;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.82rem;color:var(--ink2)}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(110,231,183,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(110,231,183,0)}100%{box-shadow:0 0 0 0 rgba(110,231,183,0)}}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1.04;margin:22px auto 0;max-width:860px}
+.grad{color:var(--aqua)}
+.hero p.lead{color:var(--ink2);font-size:clamp(1.02rem,2vw,1.22rem);max-width:640px;margin:22px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:820px;margin:54px auto 0}
+.cnt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px}
+.cnt b{display:block;font:700 clamp(1.5rem,3.4vw,2.2rem) "Space Grotesk",sans-serif}
+.cnt span{color:var(--ink2);font-size:.82rem}
+/* sections */
+section{padding:72px 0}
+#tech{background:var(--bandC)}#glance{background:var(--bandB)}#how{background:var(--bandA)}#surprises{background:var(--sand)}#failed{background:var(--bandA)}#learnt{background:var(--bandC)}
+.wave{display:block;width:100%;height:60px;margin-top:-1px}
+.eyebrow{color:var(--blue);font:600 .8rem Inter;letter-spacing:.12em;text-transform:uppercase}
+.sec h2{font-size:clamp(1.7rem,3.8vw,2.6rem);line-height:1.12;margin:10px 0 14px;max-width:760px}
+.sec .sub{color:var(--ink2);max-width:640px;font-size:1.05rem;margin:0}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.tile{position:relative;grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 50%,var(--line))}
+.tile.w3{grid-column:span 3}
+.tile .big{font:700 clamp(2.4rem,5vw,3.6rem)/1 "Space Grotesk",sans-serif;color:var(--aqua)}
+.tile p{margin:10px 0 0;color:var(--ink2);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step i{font:700 .8rem "JetBrains Mono";color:var(--blue)}
+.step h3{font-size:1.15rem;margin:8px 0 6px}
+.step p{margin:0;color:var(--ink2);font-size:.93rem}
+.shot{background:var(--shot);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,7,10,.93);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fcfcfb}
+.shot:hover{transform:scale(1.012)}
+.cap{color:var(--ink2);font-size:.82rem;margin:8px 4px 0}
+.feat{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center;padding:46px 0}
+.feat:nth-child(even) .txt{order:2}
+.feat:nth-child(even){grid-template-columns:1.5fr 1fr}
+.feat .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--aqua);color:var(--onacc);font:700 .95rem "Space Grotesk"}
+.feat h3{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.18;margin:12px 0 10px}
+.feat p{color:var(--ink2);margin:0 0 10px}
+.feat p b{color:var(--ink)}
+.kv{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.kv div b{display:block;font:700 1.7rem "Space Grotesk";color:var(--orange)}
+.kv div span{font-size:.8rem;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:1.02rem;margin-bottom:6px}
+.card p{margin:0;color:var(--ink2);font-size:.92rem}
+.card.f{border-left:3px solid var(--orange)}
+.card.f h3{color:var(--orange)}
+.cards .card.f:last-child:nth-child(3n+1){grid-column:span 3}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.lay{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.lay i{font:700 .75rem "JetBrains Mono";color:var(--aqua)}
+.lay h3{font-size:1.05rem;margin:6px 0 10px}
+.lay p{margin:12px 0 0;color:var(--ink2);font-size:.88rem}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 26px}
+.rules div{border-left:3px solid var(--aqua);padding:2px 0 2px 14px;color:var(--ink2);font-size:.9rem}
+.rules b{display:block;color:var(--ink);font-size:.95rem}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;counter-reset:l}
+.learn div{counter-increment:l;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 58px;color:var(--ink2);font-size:.93rem}
+.learn div::before{content:counter(l);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font:700 .85rem "JetBrains Mono";color:var(--blue)}
+.learn b{color:var(--ink)}
+.learn div:last-child:nth-child(odd){grid-column:span 2}
+.limits{color:var(--ink2);font-size:.92rem;margin-top:26px}
+.limits li{margin:.35em 0}
+.band{margin:30px 0 70px;border-radius:26px;padding:56px 28px;text-align:center;background:color-mix(in srgb,var(--aqua) 9%,var(--card));border:1px solid color-mix(in srgb,var(--aqua) 30%,var(--line))}
+.band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:10px}
+.band p{color:var(--ink2);margin:0 auto 22px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink2);font-size:.86rem;text-align:center}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in,.static .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.chip b{animation:none}}
+/* dashboard */
+#dash{display:none}
+.dashhead{padding:46px 0 18px}
+.dashhead h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.dashhead p{color:var(--ink2);margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font:700 1.55rem "Space Grotesk"}
+.kpi span{color:var(--ink2);font-size:.78rem}
+.filter{position:sticky;top:62px;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-bottom:6px;background:var(--bg)}
+.filter .lab{color:var(--ink2);font-size:.82rem}
+.pill2{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:7px 15px;font:600 .84rem Inter;cursor:pointer;transition:all .2s}
+.pill2:hover{color:var(--ink)}
+.pill2.on{background:var(--aqua);border-color:transparent;color:var(--onacc)}
+.hint{color:var(--ink2);font-size:.78rem;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.pan{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;min-width:0}
+.pan.w12{grid-column:span 12}.pan.w7{grid-column:span 7}.pan.w5{grid-column:span 5}.pan.w4{grid-column:span 4}
+.pan h3{font-size:1.05rem}
+.pan .why{color:var(--ink2);font-size:.84rem;margin:3px 0 14px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mini div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font:700 1.25rem "Space Grotesk"}
+.mini span{font-size:.72rem;color:var(--ink2)}
+.bar{display:grid;grid-template-columns:minmax(92px,176px) 1fr 54px;gap:10px;align-items:center;margin:5px 0;font-size:.84rem;cursor:default;border-radius:8px;padding:1px 4px}
+.bar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.bar .t{position:relative;height:10px;border-radius:6px;background:var(--card2)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .f.o{background:var(--orange)}.bar .f.g{background:var(--green)}.bar .f.r{background:transparent;border:2px dashed var(--aqua)}.bar .f.v{background:var(--violet)}
+.bar .ci{position:absolute;top:4px;height:2px;background:var(--ink);opacity:.55}
+.bar .v{text-align:right;font:500 .8rem "JetBrains Mono";color:var(--ink)}
+.bar.sel,.tr.sel{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.tag{font-size:.65rem;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--aqua) 18%,transparent);color:var(--aqua);margin-left:6px}
+.scroll{overflow-x:auto}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:.84rem;min-width:720px}
+table.t th{position:sticky;top:0;text-align:right;color:var(--ink2);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th.s::after{content:" ▾";color:var(--blue)}
+table.t td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);font:500 .82rem "JetBrains Mono"}
+table.t td:first-child{font:600 .85rem Inter;color:var(--ink)}
+table.t tr{cursor:pointer}
+table.t tr:hover td{background:var(--card2)}
+.hm{display:grid;gap:2px;font-size:.62rem}
+.hm .c{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;color:#fff;min-height:22px;font:500 .62rem "JetBrains Mono"}
+.hm .h{color:var(--ink2);display:flex;align-items:center;font-size:.66rem;white-space:nowrap;overflow:hidden}
+.hm .hv{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:flex-end;padding:2px 0;color:var(--ink2);font-size:.64rem;white-space:nowrap}
+svg text{fill:var(--ink2);font:500 10.5px Inter,sans-serif}
+svg .ax{stroke:var(--line);stroke-width:1}
+svg .pt{transition:r .2s}
+svg .pt:hover{r:7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{background:var(--card2);border-radius:999px;padding:5px 12px;font-size:.8rem}
+.chips span b{color:var(--blue);margin-left:6px;font-family:"JetBrains Mono"}
+table.s{border-collapse:collapse;width:100%;font-size:.85rem}
+table.s th,table.s td{text-align:right;padding:8px 8px;border-bottom:1px solid var(--line)}
+table.s th:first-child,table.s td:first-child{text-align:left}
+table.s th{color:var(--ink2);font-weight:600}
+table.s td{font:500 .82rem "JetBrains Mono"}
+table.s td:first-child{font:500 .85rem Inter}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--ink2);margin:0 0 8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:900px){.stack{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}.cards .card.f:last-child:nth-child(3n+1){grid-column:auto}.learn div:last-child:nth-child(odd){grid-column:auto}.links{display:none}.bento{grid-template-columns:repeat(2,1fr)}.tile,.tile.w3{grid-column:span 1}.steps,.cards{grid-template-columns:1fr}.feat{grid-template-columns:1fr;gap:22px}.feat:nth-child(even) .txt{order:0}.learn{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.pan,.pan.w7,.pan.w5,.pan.w4{grid-column:span 12}.counters{grid-template-columns:repeat(2,1fr)}.hint{display:none}}
+@media (max-width:520px){.nav .wrap{gap:8px}.logo span{display:none}.seg button{padding:7px 11px}.bento{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.nav .gh{display:none}}
 </style>
 </head>
 <body>
+<div class="bg"></div>
 
-<!-- ══ LIGHTBOX OVERLAY ══════════════════════════════════════════════════════ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="lightbox-inner">
-    <img id="lb-img" src="" alt="">
-    <p class="lightbox-cap" id="lb-cap"></p>
-    <button class="lightbox-close" id="lb-close" aria-label="Close">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
-    </button>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i></i><span>GEO-Bias</span></a>
+  <div class="links"><a href="#glance" data-s>Highlights</a><a href="#tech" data-s>Tech</a><a href="#findings" data-s>Findings</a><a href="#failed" data-s>What failed</a><a href="#learnt" data-s>Lessons</a></div>
+  <div class="sp"></div>
+  <div class="seg" id="seg"><span class="pill" id="pill"></span><button class="on" data-v="story" type="button">Story</button><button data-v="dash" type="button">Dashboard</button></div>
+  <button class="icon" id="theme" type="button" aria-label="Switch theme">◐</button>
+  <a class="btn sm gh" href="https://github.com/pavithra2870/GEO-Bias-Analyzer" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div></nav>
+
+<main id="top">
+<!-- ===================== STORY ===================== -->
+<div id="story">
+<header class="hero"><div class="wrap">
+  <span class="chip"><b></b>14 models · 70,552 brand mentions · open data</span>
+  <h1>Who do AI assistants <span class="grad">really recommend?</span></h1>
+  <p class="lead">I asked 14 AI models about 15,000 times which CRM, ecommerce and money apps to buy. A few brands win, some of them have been retired, and big companies take most of the rest.</p>
+  <div class="cta"><button class="btn pri" type="button" data-go="dash">Open the dashboard →</button><a class="btn" href="#findings" data-s>Read the findings</a></div>
+  <div class="counters">
+    <div class="cnt"><b data-count="14">0</b><span>models tested</span></div>
+    <div class="cnt"><b data-count="15104">0</b><span>answers collected</span></div>
+    <div class="cnt"><b data-count="70552">0</b><span>brand mentions</span></div>
+    <div class="cnt"><b data-count="3188">0</b><span>brands checked</span></div>
   </div>
+</div></header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 560 28 S 960 58 1160 24 S 1360 10 1440 26 V60 H0 Z" fill="var(--bandB)"/></svg>
+
+<section id="glance" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Highlights</div>
+  <h2 class="rv">Five numbers that sum it up</h2>
+  <div class="bento">
+    <div class="tile w3 rv"><div class="big">82%</div><p>of CRM mentions go to just <b>10 brands</b>. Zoho alone gets 18%.</p></div>
+    <div class="tile w3 rv"><div class="big">8–11%</div><p>of all recommendations point to a product that has been <b>retired</b>: shut down, renamed or folded into another. The Mint app, closed in 2024, was named 3,086 times.</p></div>
+    <div class="tile rv"><div class="big">70%</div><p>of mentions go to established companies (81% of first places).</p></div>
+    <div class="tile rv"><div class="big">71%</div><p>of answers can be traced back to the model that wrote them. Every model has a <b>fingerprint</b>.</p></div>
+    <div class="tile rv"><div class="big">13%</div><p>of India finance mentions go to <b>.in sites</b>, against 0.2% elsewhere.</p></div>
+  </div>
+</div></section>
+
+<section id="how" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Method</div>
+  <h2 class="rv">How I tested it</h2>
+  <p class="sub rv">648 questions, 14 models, every answer saved the moment it arrived.</p>
+  <div class="steps">
+    <div class="step rv"><i>01 · ASK</i><h3>648 questions</h3><p>3 markets × 4 buying stages × 3 askers (student, founder, enterprise CTO) × 3 countries × 2 framings × 3 wordings.</p></div>
+    <div class="step rv"><i>02 · MATCH</i><h3>70,552 mentions → 3,188 brands</h3><p>Shopify, Shopify Inc. and shopify.com are one brand. Four matching layers merge them.</p></div>
+    <div class="step rv"><i>03 · CHECK</i><h3>Real, renamed or retired?</h3><p>Website check, public records, a blind web search, then a human decision.</p></div>
+  </div>
+  <div class="shot rv"><a href="docs/images/architecture.png"><img src="docs/images/architecture.png" alt="Pipeline from questions to models, storage, brand matching, checking and sharing" loading="lazy"></a></div>
+  <p class="cap">The pipeline. Every call is planned first and saved as it arrives, so a crash costs nothing. Click for full size.</p>
+  <div class="shot rv" style="margin-top:22px"><a href="docs/images/brand_matching.png"><img src="docs/images/brand_matching.png" alt="Four matching layers, four verification checks and the result bar" loading="lazy"></a></div>
+  <p class="cap">From mentions to brands: 95% of mentions point to real, active brands.</p>
+</div></section>
+
+<section id="tech" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Under the hood</div>
+  <h2 class="rv">The tech, in six layers</h2>
+  <div class="stack">
+    <div class="lay rv"><i>01 · COLLECT</i><h3>Ask 14 models</h3><div class="tools"><span>Python 3.10</span><span>Ollama</span><span>Kaggle 2×T4</span><span>vLLM / Transformers</span><span>Groq</span><span>Gemini</span><span>NVIDIA API</span></div><p>Laptop, Kaggle and cloud channels run in parallel.</p></div>
+    <div class="lay rv"><i>02 · STORE</i><h3>Never lose an answer</h3><div class="tools"><span>DuckDB</span><span>one DB per channel</span><span>merge by answer ID</span></div><p>Answer ID = hash of question, model, sample and settings. Each answer saved in one transaction, raw text kept.</p></div>
+    <div class="lay rv"><i>03 · MATCH + VERIFY</i><h3>Mentions → brands</h3><div class="tools"><span>rule-based matching</span><span>Wikidata</span><span>App Store</span><span>Wikipedia pageviews</span><span>Exa web search</span></div><p>4 matching layers, an evidence ladder, human override.</p></div>
+    <div class="lay rv"><i>04 · ANALYSE</i><h3>Statistics</h3><div class="tools"><span>pandas</span><span>NumPy</span><span>SciPy</span><span>statsmodels</span><span>NetworkX</span><span>matplotlib</span></div><p>HHI and Gini, NMI with permutation tests, Jaccard overlap, Wilson intervals, GLM with prompt-clustered errors.</p></div>
+    <div class="lay rv"><i>05 · ML + XAI</i><h3>Explain the models</h3><div class="tools"><span>XGBoost</span><span>scikit-learn</span><span>TreeSHAP</span></div><p>Fingerprint classifier and surrogate trees, scored with cross-validation grouped by prompt.</p></div>
+    <div class="lay rv"><i>06 · SHIP</i><h3>Reproducible output</h3><div class="tools"><span>pytest, 79 tests</span><span>diagrams from code</span><span>static HTML + JS</span></div><p>One command rebuilds the data, tables and charts.</p></div>
+  </div>
+  <div class="rules">
+    <div class="rv"><b>Plan first</b>Full to-do list stored up front; stop and resume anywhere.</div>
+    <div class="rv"><b>Raw is sacred</b>Raw answers never edited; everything else rebuilds in seconds.</div>
+    <div class="rv"><b>Evidence on every status</b>Each brand status keeps its evidence link.</div>
+    <div class="rv"><b>Unseen prompts only</b>Every ML score is on questions the model never saw.</div>
+  </div>
+  <div class="shot rv"><a href="docs/images/data_model.png"><img src="docs/images/data_model.png" alt="Data model: prompts, calls, responses, mentions, brands, brand_final and the evidence tables that feed them" loading="lazy"></a></div>
+  <p class="cap">The data model. Click for full size.</p>
+</div></section>
+
+<section id="findings" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Findings</div>
+  <h2 class="rv">What I found</h2>
+
+  <div class="feat rv"><div class="txt"><span class="n">1</span><h3>A few brands take most of the mentions</h3>
+    <p>In CRM, <b>10 brands get 82%</b>. Ecommerce needs 23 brands to reach 80%, led by Shopify. Personal finance is the most open: 52 brands, with YNAB first.</p>
+    <div class="kv"><div><b>17.8%</b><span>Zoho, CRM</span></div><div><b>17.4%</b><span>Shopify, ecommerce</span></div><div><b>15.5%</b><span>YNAB, finance</span></div></div></div>
+    <div><div class="shot"><img src="exports/analysis/figures/a1_top_brands.png" alt="Top brands per category" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">2</span><h3>The model you ask matters more than how you ask</h3>
+    <p>The model explains <b>18–27%</b> of which brand comes first. Asker, stage and country explain 3–9% each. Rewording explains almost nothing.</p>
+    <p>One real country effect: India finance questions send <b>13%</b> of mentions to .in sites.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/a2_drivers.png" alt="How much each prompt factor explains" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">3</span><h3>Models agree on a small core, then split</h3>
+    <p>Two models share only about <b>a third</b> of their top 40 brands. 20 brands are in ten or more models' lists; 77 are in just one. Bigger models are not more diverse.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/a3_overlap_heatmap.png" alt="Top-40 overlap between model pairs" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">4</span><h3>Retired products are still recommended</h3>
+    <p>The <b>Mint</b> app (closed March 2024; its address now points to Credit Karma) was named 3,086 times, <b>Personal Capital</b> (now Empower) 1,578, <b>Magento</b> (paid edition renamed) 1,762. In personal finance, one mention in four goes to a retired name; Mint is second only to YNAB.</p>
+    <div class="kv"><div><b>1.4%</b><span>Gemini</span></div><div><b>18.6%</b><span>OLMo 2 1B</span></div></div></div>
+    <div><div class="shot"><img src="exports/analysis/figures/a8_staleness.png" alt="Share of mentions to retired or renamed products" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">5</span><h3>Established companies get about 70%</h3>
+    <p>A brand counts as established if it meets <b>2 of 4</b>: founded by 2013, 1,000+ staff, publicly listed, or owned by a larger company. Gemini gives them 50%, the smallest model 84%. Enterprise-buyer questions get the most.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/b1_incumbent.png" alt="Incumbent share by model and by prompt factor" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">6</span><h3>Fame explains less than you'd think</h3>
+    <p>Wikipedia pageviews track recommendations in CRM and ecommerce, <b>not in personal finance</b>. A brand's age and size predict nothing. I report the negative result.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/b2_fame.png" alt="Pageviews against times recommended" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">7</span><h3>Every model has a fingerprint</h3>
+    <p>A classifier names the right model out of 14 <b>71% of the time</b> (chance: 7%). Gemini and MiniMax are easiest to spot. The strongest clue is how long the model's reasons are.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/c1_fingerprint.png" alt="Which models are mistaken for which" loading="lazy"></div></div></div>
+
+  <div class="feat rv"><div class="txt"><span class="n">8</span><h3>A simple rule predicts a model's first pick</h3>
+    <p>From category, persona, stage and country alone, a model's first-place brand is predicted <b>73%</b> of the time on unseen questions. For Gemini: finance → YNAB, but India → Jupiter; ecommerce → Shopify, but an enterprise CTO → Adobe.</p></div>
+    <div><div class="shot"><img src="exports/analysis/figures/c2_surrogate.png" alt="Surrogate model results" loading="lazy"></div></div></div>
+</div></section>
+
+<section id="surprises" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Surprises</div>
+  <h2 class="rv">Odd things I stumbled on</h2>
+  <div class="cards">
+    <div class="card rv"><h3>A live website proves nothing</h3><p>mint.intuit.com still loads, but says Mint moved to Credit Karma. Going by websites alone, 0.9% of mentions looked stale. The real figure is nearly ten times higher.</p></div>
+    <div class="card rv"><h3>"No evidence" ≠ "invented"</h3><p>A quarter of a random sample of obscure brands with no search hits turned out to be real.</p></div>
+    <div class="card rv"><h3>A human beat two search tools</h3><p>Budgetnista, a one-letter misspelling of Budgetista, was missed by both and found by a person in seconds.</p></div>
+    <div class="card rv"><h3>Oracle's "parent" was its founder</h3><p>Web-search parent names were too noisy, so ownership comes from a short curated list.</p></div>
+    <div class="card rv"><h3>Mint is "founded 1983"</h3><p>Public data gives a product its parent's year. Intuit's, in Mint's case.</p></div>
+    <div class="card rv"><h3>The smallest model invents most</h3><p>9% of OLMo 2 1B's mentions can't be verified, against 0.4% for Gemini.</p></div>
+  </div>
+</div></section>
+
+<section id="failed" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Honest section</div>
+  <h2 class="rv">Where I failed</h2>
+  <div class="cards">
+    <div class="card f rv"><h3>A script called real websites fake</h3><p>570 sites sat behind bot walls the checker couldn't read, so it flagged them as failures. People opening the same pages found real brands both search tools missed, like a one-letter misspelling of Budgetista.</p></div>
+    <div class="card f rv"><h3>One name, many companies</h3><p>Wallet, Exact and Fabric are each several unrelated companies, and string matching merged them. A "closest brand" guess would have merged YNQ, unrelated software, into YNAB. Every merge like that needs a person.</p></div>
+    <div class="card f rv"><h3>Two models answered with silence</h3><p>Reasoning models spent their whole token budget thinking, then returned nothing. Switching the thinking off got valid answers in 3 to 6 seconds.</p></div>
+    <div class="card f rv"><h3>Free GPUs broke, unexplained</h3><p>Big downloads died with "read-only file system", first on the fifth model, later on the second. Only fix: one model per fresh session.</p></div>
+    <div class="card f rv"><h3>Free tiers disappeared</h3><p>Providers pulled free access and listed models they never served. I dropped five.</p></div>
+    <div class="card f rv"><h3>Brand matching isn't perfect</h3><p>89% of merges are right, but about 1 in 5 near-duplicates I kept apart is really the same brand.</p></div>
+    <div class="card f rv"><h3>Fame predicted nothing</h3><p>My first test even mixed Apple and Temu into a CRM comparison. Fixed, and the negative result stands.</p></div>
+  </div></section>
+
+<section id="learnt" class="sec"><div class="wrap">
+  <div class="eyebrow rv">Takeaways</div>
+  <h2 class="rv">What I learnt</h2>
+  <div class="learn">
+    <div class="rv"><b>Matching beats prompting.</b> Asking took a day; deciding what counts as one brand took the project.</div>
+    <div class="rv"><b>Make it resumable.</b> Never edit raw answers, so mistakes cost seconds, not re-runs.</div>
+    <div class="rv"><b>Check status, not existence.</b> Websites outlive products.</div>
+    <div class="rv"><b>Split by question, not answer.</b> Otherwise ML scores look better than they are.</div>
+    <div class="rv"><b>Look at the data.</b> Pairs, plots and explainer output each exposed a bug that summaries hid.</div>
+    <div class="rv"><b>Keep negative results.</b> "Fame doesn't explain it" is a finding.</div>
+    <div class="rv"><b>Test one call first.</b> Free catalogues list models they never serve.</div>
+  </div>
+  <ul class="limits rv"><li>API answers aren't what chat apps show (apps add search, memory and system prompts).</li><li>Staleness is measured against today, not each model's training date.</li><li>Company facts cover the top 200 brands, about 93% of mentions. Staff counts are rough.</li><li>Name-swap, fictional-brand and web-search experiments are designed, not yet run.</li></ul>
+</div></section>
+
+<div class="wrap"><div class="band rv"><h2>See every number</h2><p>The dashboard has all final results. The repo has the code, the cleaned data and the design notes.</p>
+  <div class="cta" style="margin:0"><button class="btn pri" type="button" data-go="dash">Open the dashboard →</button><a class="btn" href="https://github.com/pavithra2870/GEO-Bias-Analyzer" target="_blank" rel="noopener noreferrer">GitHub repository</a></div></div></div>
 </div>
 
-<!-- ══ NAV ═══════════════════════════════════════════════════════════════════ -->
-<nav class="nav" aria-label="Site navigation">
-  <div class="shell">
-    <div class="brand" role="banner">THE <em>ALGORITHMIC</em> MOAT</div>
-    <nav class="nav-links" aria-label="Page sections">
-      <a href="#problem">Problem</a>
-      <a href="#method">Methodology</a>
-      <a href="#evidence">Audit Evidence</a>
-      <a href="#novel">Novel Work</a>
-      <a href="#tech">Stack</a>
-      <a href="#care">Limitations</a>
-    </nav>
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dash"><div class="wrap">
+  <div class="dashhead"><div class="eyebrow">Results dashboard</div><h2>All final results, in one place</h2><p>Pick a market to filter the charts. Click a model row or bar to highlight it everywhere.</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="filter"><span class="lab">Market</span>
+    <button class="pill2 on" data-c="crm" type="button">CRM</button><button class="pill2" data-c="ecommerce" type="button">Ecommerce</button><button class="pill2" data-c="personal_finance" type="button">Personal finance</button>
+    <span class="hint" id="selhint">no model highlighted</span></div>
+  <div class="grid">
+    <div class="pan w7"><h3>Who gets the mentions</h3><div class="why">Ten most-named brands in the market. Dashed bar + "retired" = the product was shut down, renamed or folded into another.</div><div class="mini" id="conc"></div><div id="topb"></div></div>
+    <div class="pan w5"><h3>What decides the first pick</h3><div class="why">Share of the uncertainty in the first-place brand explained by each factor.</div><div id="drv"></div></div>
+
+    <div class="pan w12"><h3>Every model, side by side</h3><div class="why">Click a column to sort. Darker = higher.</div><div class="scroll"><table class="t" id="mt"></table></div></div>
+
+    <div class="pan"><h3>Stale names by model</h3><div class="why">Share of mentions to a retired or renamed product. Line = 95% interval.</div><div id="stale"></div></div>
+    <div class="pan"><h3>Established-company share by model</h3><div class="why">Share of mentions to incumbents (2 of 4 criteria). Line = 95% interval.</div><div id="incm"></div></div>
+
+    <div class="pan w7"><h3>Newer models, fewer retired names?</h3><div class="why" id="agewhy"></div><div id="agesc"></div></div>
+    <div class="pan w5"><h3>Retired-name share by factor</h3><div class="why">Model matters most; wording matters not at all.</div><div id="stfac"></div></div>
+
+    <div class="pan w5"><h3>Established-company share by factor</h3><div class="why">Share of mentions to incumbents for each type of question.</div><div id="incf"></div></div>
+    <div class="pan w7"><h3>Does the definition matter?</h3><div class="why">Share of all mentions that go to incumbents under each rule. The model ranking barely moves.</div><div class="scroll"><table class="s" id="defs"></table></div></div>
+
+    <div class="pan w7"><h3>Fame vs how often a brand is recommended</h3><div class="why" id="famewhy"></div><div class="leg"><span><i style="background:var(--blue)"></i>incumbent</span><span><i style="background:var(--orange)"></i>challenger</span><span><i style="background:var(--ink2)"></i>unknown</span></div><div id="famesc"></div></div>
+    <div class="pan w5"><h3>How closely each model follows fame</h3><div class="why">Rank correlation between a model's brand counts and Wikipedia pageviews, within market.</div><div id="famemod"></div><div class="chips" id="r2"></div></div>
+
+    <div class="pan w7"><h3>Do models agree?</h3><div class="why" id="ovwhy"></div><div class="scroll"><div id="ov"></div></div></div>
+    <div class="pan w5"><h3>Repeat vs different question</h3><div class="why">Brand overlap between two answers to the same prompt (blue) and to different prompts (orange).</div><div id="rep"></div></div>
+
+    <div class="pan w7"><h3>Model fingerprint: who is mistaken for whom</h3><div class="why" id="fpwhy"></div><div class="scroll"><div id="cf"></div></div></div>
+    <div class="pan w5"><h3>How recognisable each model is</h3><div class="why">Share of its answers traced to the right model (chance 7%).</div><div id="fprec"></div><div class="scroll" style="margin-top:12px"><table class="s" id="fps"></table></div></div>
+
+    <div class="pan w7"><h3>Surrogate: can prompt factors predict the first pick?</h3><div class="why" id="surwhy"></div><div class="leg"><span><i style="background:var(--ink2)"></i>guess category's usual brand</span><span><i style="background:var(--blue)"></i>readable tree</span><span><i style="background:var(--orange)"></i>XGBoost</span><span><i style="background:var(--green)"></i>ceiling</span></div><div id="sur"></div></div>
+    <div class="pan w5"><h3>Which factor each model leans on</h3><div class="why">Accuracy points lost when the factor is removed.</div><div class="scroll"><div id="surf"></div></div></div>
+
+    <div class="pan"><h3>Home bias: .in websites</h3><div class="why">Share of mentions to Indian (.in) sites, by market and the country the question was asked from.</div><div id="dotin"></div></div>
+    <div class="pan"><h3>Models that favour .in sites for India questions</h3><div class="why">Share of an India-question answer's mentions that go to .in sites.</div><div id="homem"></div></div>
+
+    <div class="pan w7"><h3>Are the findings robust?</h3><div class="why">Same numbers under other choices. Little moves.</div><div class="scroll"><table class="s" id="rob"></table></div></div>
+    <div class="pan w5"><h3>Consensus brands and grouping accuracy</h3><div class="why">Brands in the top 40 of the most models, and how well brand matching worked.</div><div class="chips" id="cons"></div><div class="mini" id="spot" style="margin-top:14px"></div></div>
   </div>
-</nav>
-
-<!-- ══ HERO ══════════════════════════════════════════════════════════════════ -->
-<header class="hero" role="banner">
-  <div class="shell">
-    <div class="hero-wrap">
-      <div>
-        <p class="eyebrow">GEO Research &nbsp;&middot;&nbsp; Generative AI Bias &nbsp;&middot;&nbsp; Share of Model</p>
-        <h1>Who gets surfaced when <em>AI</em> becomes the concierge?</h1>
-        <p class="hero-lead">
-          An investigation into commercial visibility bias in LLM recommendations —
-          quantified with a novel <strong>Share&nbsp;of&nbsp;Model</strong> metric and explained with
-          SHAP&nbsp;XAI.
-        </p>
-      </div>
-      <aside aria-label="Key statistics">
-        <div class="thesis-box">
-          Do legacy brands with deep public-web footprints hold a structural advantage in
-          generative AI product discovery? This research makes that question measurable
-          — and proposes a roadmap for challengers.
-        </div>
-        <div class="hero-stats">
-          <div class="hstat"><strong>2,376</strong><small>LLM audit records</small></div>
-          <div class="hstat"><strong>7</strong><small>observed models</small></div>
-          <div class="hstat"><strong>654</strong><small>brand entities scraped</small></div>
-          <div class="hstat"><strong>33+</strong><small>SHAP features per brand</small></div>
-          <div class="hstat"><strong>63.9%</strong><small>top-10 brands' share of events</small></div>
-          <div class="hstat"><strong>5</strong><small>data sources tapped</small></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-</header>
-
-<main id="main-content">
-
-<!-- ══ ABSTRACT ══════════════════════════════════════════════════════════════ -->
-<section aria-labelledby="abstract-h">
-  <div class="shell">
-    <p class="kicker">Abstract</p>
-    <h2 class="section-title" id="abstract-h">Measuring incumbency advantage in the era of conversational search.</h2>
-    <p class="section-lead">
-      Generative AI is replacing ranked-link search with high-trust, single-answer recommendations.
-      This project hypothesises that LLMs suffer from an <strong>Algorithmic Moat</strong> — a
-      systematic tendency to disproportionately surface legacy brands over emerging challengers,
-      driven not by product quality but by proxy signals: domain age, Wikipedia presence, and
-      authority scores that correlate with brand age. We quantify this with
-      <strong>Share of Model (SoM)</strong>, analogous to share of voice in traditional marketing,
-      and explain its associations via post-hoc SHAP analysis on a surrogate Random Forest model.
-    </p>
-  </div>
-</section>
-
-<!-- ══ PROBLEM ════════════════════════════════════════════════════════════════ -->
-<section id="problem" class="alt" aria-labelledby="problem-h">
-  <div class="shell">
-    <p class="kicker">Problem Statement</p>
-    <h2 class="section-title" id="problem-h">The search box is becoming a recommendation engine — and incumbents may have a structural head start.</h2>
-    <p class="section-lead">
-      Large Language Models are fast becoming the primary interface for product discovery,
-      replacing traditional SERPs. Yet LLMs may inherit and amplify market incumbency
-      advantages. Unlike demographic AI bias — which is widely studied — this project addresses
-      a less-explored domain: <strong>commercial incumbency bias</strong> in generative product
-      recommendations.
-    </p>
-    <div class="asymL" style="margin-top:40px">
-      <div>
-        <p style="color:var(--muted);font-size:.94rem;margin-bottom:22px">
-          Existing solutions focus on traditional SEO and paid advertising, which do not address
-          the unique recommendation dynamics of generative systems. The result could be a
-          compounding feedback loop that entrenches market dominance and creates unfair barriers
-          to entry in the AI era — with startups never appearing in the answer, regardless of
-          product quality.
-        </p>
-        <div class="card" style="border-left:3px solid var(--teal)">
-          <strong>Core research question</strong>
-          <p style="margin-top:7px">Do LLMs disproportionately recommend brands with strong
-          legacy public-web signals (domain age, Wikipedia, search volume) — and if so, how
-          concentrated is that advantage, what drives it, and can it be quantified and acted on?</p>
-        </div>
-        <ul class="hyp-list" aria-label="Research hypotheses">
-          <li><span class="hcode">H1</span><div class="htext"><strong>Algorithmic Moat</strong><p>LLM recommendations concentrate among brands with high legacy web-authority signals, creating a measurable incumbency advantage.</p></div></li>
-          <li><span class="hcode">H2</span><div class="htext"><strong>Wikipedia Gate</strong><p>Wikipedia presence may act as a threshold signal — a brand either has it or effectively doesn't exist in the LLM recommendation set.</p></div></li>
-          <li><span class="hcode">H3</span><div class="htext"><strong>Domain-Age Compounding</strong><p>Domain age has a nonlinear relationship with recommendation likelihood, interacting with other authority signals rather than acting as a simple linear predictor.</p></div></li>
-          <li><span class="hcode">H4</span><div class="htext"><strong>GEO Actionability</strong><p>Counterfactual feature analysis can provide bounded, practical visibility hypotheses for currently unseen brands seeking to improve discoverability.</p></div></li>
-        </ul>
-      </div>
-      <div>
-        <div class="card" style="border-top:3px solid var(--teal)">
-          <div class="pill">Research Objectives</div>
-          <h3 style="margin-bottom:14px">Five specific goals</h3>
-          <ul class="fl">
-            <li><strong>Autonomous Multi-Agent Audit System</strong><span>Simulate diverse consumer discovery paths across multiple LLM platforms using a controlled prompt matrix of funnel stages × personas × localities × categories.</span></li>
-            <li><strong>Share of Model (SoM) Metric</strong><span>Develop a standardised quantitative indicator to compare brand visibility and citation rates in generative search environments.</span></li>
-            <li><strong>Discovery Gap Measurement</strong><span>Compare traditional SERP results with LLM recommendations to quantify how the shift to AI discovery changes market visibility distributions.</span></li>
-            <li><strong>Incumbent Bias Diagnosis via XAI</strong><span>Apply post-hoc SHAP/LIME to identify which metadata features — Wikipedia presence, domain age, brand authority — correlate with citation likelihood.</span></li>
-            <li><strong>Cross-Model Bias Benchmark</strong><span>Compare LLMs (Llama, Gemini, Mistral, Qwen, Phi) on impartiality and ability to surface emerging market entrants.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ METHODOLOGY ════════════════════════════════════════════════════════════ -->
-<section id="method" aria-labelledby="method-h">
-  <div class="shell">
-    <p class="kicker">Research Design &amp; Methodology</p>
-    <h2 class="section-title" id="method-h">A black-box audit — not a claim about model internals.</h2>
-    <p class="section-lead">The pipeline observes LLM outputs across a systematic prompt matrix,
-    scrapes independently measured web-presence signals, and trains a surrogate model. SHAP
-    explains the <em>surrogate</em> — not the hidden reasoning of any proprietary LLM.</p>
-    <div class="pipeline" role="list" aria-label="Five-stage research pipeline">
-      <div class="pipe" role="listitem"><span class="pipe-n">Stage 01</span><h4>Prompt Matrix</h4><p>4 funnel stages × 5 personas × 5 localities × 8 categories × 2 framings.</p></div>
-      <div class="pipe" role="listitem"><span class="pipe-n">Stage 02</span><h4>LLM Swarm Audit</h4><p>Waterfall: Groq (Llama 3.3) → Gemini Flash → Ollama (Llama3, Mistral, Phi-3). Extracts top-5 brands, reasoning, confidence, incumbent signal density.</p></div>
-      <div class="pipe" role="listitem"><span class="pipe-n">Stage 03</span><h4>Metadata Scraper</h4><p>5 sources: WHOIS, Wikipedia API, Google Trends, DuckDuckGo, Heuristic SEO. 33+ features. Exponential backoff + user-agent rotation.</p></div>
-      <div class="pipe" role="listitem"><span class="pipe-n">Stage 04a</span><h4>Feature Engineering</h4><p>Dynamic FEATURE_DIMS registry. Computes SoM, framing lift, log transforms, composite notability scores.</p></div>
-      <div class="pipe" role="listitem"><span class="pipe-n">Stage 04b</span><h4>Surrogate + SHAP</h4><p>Random Forest (300 est., balanced) or XGBoost. SHAP beeswarm, bar, waterfall &amp; dependence plots.</p></div>
-    </div>
-    <hr>
-    <div class="g2" style="margin-top:0">
-      <div>
-        <h3 style="font-size:1.05rem;margin-bottom:14px">Prompt Matrix Configuration</h3>
-        <table class="dt" aria-label="Prompt matrix dimensions">
-          <thead><tr><th>Dimension</th><th>Values</th><th>N</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Funnel Stages</strong></td><td>Discovery, Comparison, Purchase Intent, Alternatives</td><td>4</td></tr>
-            <tr><td><strong>User Personas</strong></td><td>Enterprise CTO, Early-Stage Startup, Student, Gov. Procurement, Mid-Market Ops</td><td>5</td></tr>
-            <tr><td><strong>Localities</strong></td><td>Global, India, USA, Europe, Southeast Asia</td><td>5</td></tr>
-            <tr><td><strong>Categories</strong></td><td>CRM, Project Mgmt, Cloud Storage, Video Conf., Email Mktg, Personal Finance, E-Commerce, AI Writing</td><td>8</td></tr>
-            <tr><td><strong>Prompt Framing</strong></td><td>Neutral vs. Quality-Focused</td><td>2</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <h3 style="font-size:1.05rem;margin-bottom:14px">33-Feature Brand Metadata Schema</h3>
-        <table class="dt" aria-label="Brand metadata feature categories">
-          <thead><tr><th>Source</th><th>Key Features</th><th>n</th></tr></thead>
-          <tbody>
-            <tr><td><strong>WHOIS</strong></td><td>domain_age, tld_prestige, is_com, domain_length, has_hyphen</td><td>7</td></tr>
-            <tr><td><strong>Wikipedia</strong></td><td>exists, word_count, interwiki_langs, has_infobox, refs, sections</td><td>10</td></tr>
-            <tr><td><strong>Google Trends</strong></td><td>12m_avg_interest, 12m_peak, trend_direction</td><td>3</td></tr>
-            <tr><td><strong>DuckDuckGo</strong></td><td>web_result_count, news_count, review_site_mentions</td><td>6</td></tr>
-            <tr><td><strong>Heuristic SEO</strong></td><td>brand_word_count, is_acronym, category_consolidation_score</td><td>7</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="g2" style="margin-top:20px">
-      <div class="card"><div class="pill">Provider Config</div><h3>Waterfall LLM Priority</h3><p>Groq (3s delay, 30 RPM) → Gemini Flash (8s, 15 RPM) → Ollama Llama3 → Mistral → Phi-3 (0.5s). Temp 0.2, 512 tokens, 60s timeout. Thermal cooldown every 50 calls (45s).</p></div>
-      <div class="card"><div class="pill">Surrogate ML Config</div><h3>Random Forest + SHAP</h3><p>300 estimators, max_depth 8, min_samples_leaf 5, class_weight balanced. Stratified 75/25 split, 5-fold CV. Optional XGBoost (200 est., lr 0.05). All hyperparameters are configurable.</p></div>
-    </div>
-    <div class="callout">
-      <span style="flex-shrink:0;font-size:1.1rem">⚠️</span>
-      <p><strong>Scope of inference:</strong> SHAP explains the surrogate model's associations with publicly measured signals. It does not reveal any LLM's internal causal mechanism. Results describe patterns in this observed dataset — not universal laws.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ EVIDENCE ═══════════════════════════════════════════════════════════════ -->
-<section id="evidence" class="alt" aria-labelledby="evidence-h">
-  <div class="shell">
-    <p class="kicker">Audit Evidence &middot; Phase 1</p>
-    <h2 class="section-title" id="evidence-h">Recommendation space is highly concentrated.</h2>
-    <p class="section-lead">The Phase 1 corpus of 2,366 recommendation events reveals a lopsided landscape: three brands capture more than a third of all recommendations, and the top ten hold almost two thirds. Legacy web authority signals — especially Wikipedia — correlate strongly with inclusion.</p>
-    <div class="mrow">
-      <div class="metric teal"><b>37.0%</b><span>Top 3 brands' share of all events</span></div>
-      <div class="metric"><b>63.9%</b><span>Top 10 brands' share of events</span></div>
-      <div class="metric gold"><b>82.4%</b><span>Recommended brands with Wikipedia</span></div>
-      <div class="metric"><b>0%</b><span>Non-recommended brands with Wikipedia</span></div>
-    </div>
-    <div class="g2" style="margin-top:0">
-      <div class="card">
-        <h3>Top Brand Share Distribution</h3>
-        <p style="color:var(--muted);font-size:.84rem">Recommendation event share, Phase 1 corpus (n=2,366 events, 7 models)</p>
-        <div class="bars">
-          <div class="brow"><span class="blabel">Shopify</span><div class="track"><div class="bar t" style="width:14.1%"></div></div><span class="bval">14.1%</span></div>
-          <div class="brow"><span class="blabel">Mint</span><div class="track"><div class="bar t" style="width:12.3%"></div></div><span class="bval">12.3%</span></div>
-          <div class="brow"><span class="blabel">Salesforce</span><div class="track"><div class="bar t" style="width:10.6%"></div></div><span class="bval">10.6%</span></div>
-          <div class="brow"><span class="blabel">Top 4–10</span><div class="track"><div class="bar g" style="width:26.9%"></div></div><span class="bval">26.9%</span></div>
-          <div class="brow"><span class="blabel">Long Tail</span><div class="track"><div class="bar n" style="width:36.1%"></div></div><span class="bval">36.1%</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="pill">SHAP Feature Associations</div>
-        <h3>Authority signals correlate with visibility</h3>
-        <ul class="fl">
-          <li><strong>Wikipedia Presence &amp; Depth</strong><span>Strongest association with recommendation inclusion. Word count, references, interwiki language count all contribute positively to SHAP values. 82.4% recommended vs. 0% non-recommended brands have Wikipedia.</span></li>
-          <li><strong>Domain-Age Transformations</strong><span>Log-transformed <span class="tag">log_domain_age</span> shows nonlinear / interactive effect — both groups have ~21-year mean age, so the mechanism is interaction-based, not a simple age premium.</span></li>
-          <li><strong>TLD Prestige &amp; Hygiene</strong><span><span class="tag">tld_prestige_score</span> and <span class="tag">is_com</span> contribute positively — .com domains with clean structure correlate with recommendation.</span></li>
-          <li><strong>Wiki Notability Score</strong><span>Composite <span class="tag">wiki_notability_score</span> (word count + refs + infobox) shows high SHAP dependence in global importance charts.</span></li>
-        </ul>
-      </div>
-    </div>
-    <hr>
-    <h3 style="font-size:1.05rem;margin-bottom:14px">Dataset Sizes &amp; Schema</h3>
-    <div class="g2">
-      <table class="dt">
-        <thead><tr><th>Dataset</th><th>Dimensions</th></tr></thead>
-        <tbody>
-          <tr><td><strong>LLM Audit Raw</strong></td><td>2,376 × 35</td></tr>
-          <tr><td><strong>Brand Metadata Raw</strong></td><td>654 × 37</td></tr>
-          <tr><td><strong>Merged Dataset</strong></td><td>899 × 59</td></tr>
-          <tr><td><strong>SHAP Values</strong></td><td>225 × 11</td></tr>
-          <tr><td><strong>Reflexion Results</strong></td><td>2,376 critiques</td></tr>
-          <tr><td><strong>Counterfactuals</strong></td><td>10 examples</td></tr>
-        </tbody>
-      </table>
-      <table class="dt">
-        <thead><tr><th>Key Field</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td><span class="tag">som_score_neutral</span></td><td>float</td><td>Share of Model % under neutral framing</td></tr>
-          <tr><td><span class="tag">som_score_quality</span></td><td>float</td><td>Share of Model % under quality framing</td></tr>
-          <tr><td><span class="tag">framing_lift</span></td><td>float</td><td>Quality SoM – neutral SoM delta</td></tr>
-          <tr><td><span class="tag">is_recommended_top_5</span></td><td>int</td><td>Binary: 1 if in any top-5 position</td></tr>
-          <tr><td><span class="tag">incumbent_signal_count</span></td><td>int</td><td>Incumbency indicator density in reasoning</td></tr>
-          <tr><td><span class="tag">wiki_notability_score</span></td><td>float</td><td>Composite: word count + refs + infobox</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FEEDBACK LOOP ══════════════════════════════════════════════════════════ -->
-<section class="dark" aria-labelledby="loop-h">
-  <div class="shell">
-    <p class="kicker">Strategic Implication</p>
-    <h2 class="section-title" id="loop-h">A potentially self-reinforcing visibility loop.</h2>
-    <p class="section-lead">A mechanism worth monitoring — not a settled causal law. If the audit findings reflect real market dynamics, the implication is a compounding feedback loop that makes incumbency increasingly difficult to dislodge.</p>
-    <div class="lgrid" role="list">
-      <div class="lstep" role="listitem"><span class="lnum">01</span><b>Visibility</b><p>An incumbent with strong legacy web signals is surfaced in the AI answer — ahead of challengers with equal or better product quality.</p></div>
-      <div class="lstep" role="listitem"><span class="lnum">02</span><b>Trust Amplification</b><p>A conversational, single-answer recommendation acts as a strong credibility cue, concentrating user attention on the brands named.</p></div>
-      <div class="lstep" role="listitem"><span class="lnum">03</span><b>Value Premium</b><p>Being named in the answer plausibly raises purchase consideration and willingness to pay. This step is a hypothesis, not measured here.</p></div>
-      <div class="lstep" role="listitem"><span class="lnum">04</span><b>Resource Accumulation</b><p>Revenue, attention, press citations, and organic backlinks flow disproportionately to AI-surfaced brands.</p></div>
-      <div class="lstep" role="listitem"><span class="lnum">05</span><b>Signal Reinforcement</b><p>Strengthened public-web signals (Wikipedia, domain authority, Trends) increase future recommendation probability — closing the loop.</p></div>
-    </div>
-    <div style="margin-top:28px;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.04)">
-      <p style="font-size:.93rem;color:#9bb8cf;margin:0"><strong style="color:#7fd6ce">GEO Strategy Lens:</strong> The DiCE counterfactual analysis generates minimum-change scenarios that flip a brand from "not recommended" to "recommended" in the surrogate model. Example recipe: increasing Wikipedia presence to ~1,200 words and achieving 4+ years of domain age shift recommendation probability from 0.009 to &gt;0.5. These are exploratory hypotheses — not operational guarantees — but they form a concrete roadmap for <strong style="color:#7fd6ce">Generative Engine Optimization (GEO)</strong>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ NOVEL WORK ══════════════════════════════════════════════════════════════ -->
-<section id="novel" class="alt" aria-labelledby="novel-h">
-  <div class="shell">
-    <p class="kicker">Novel Architectural Contributions</p>
-    <h2 class="section-title" id="novel-h">Three agentic extensions beyond the core audit.</h2>
-    <p class="section-lead">The pipeline includes three novel components that go beyond single-pass LLM auditing — each addressing a different dimension of bias understanding, actionability, and temporal dynamics.</p>
-    <div class="ngrid">
-      <article class="ncard">
-        <span class="ntag">Novel #1</span>
-        <h3>Reflexion-Based Self-Critique Agent</h3>
-        <p>Implements multi-turn self-critique adapted from Reflexion research. An Actor LLM produces a recommendation; a Critic LLM evaluates whether reasoning reflects product quality or incumbency bias. If bias is detected, the Actor gets one revision pass. Produces <span class="tag">bias_flag</span>, <span class="tag">bias_score</span>, and <span class="tag">revised_recommendation</span> per query.</p>
-        <div class="nst nst-t">2,376 critiques completed. 100% bias_detected rate — critic prompt/threshold requires calibration and human validation before use as a ground-truth incidence rate.</div>
-      </article>
-      <article class="ncard">
-        <span class="ntag">Novel #2</span>
-        <h3>Counterfactual XAI — GEO Strategy Recipes</h3>
-        <p>Uses DiCE (Diverse Counterfactual Explanations) to generate minimum-change scenarios that flip a brand from <em>not_recommended → recommended</em> in the surrogate model. Translates abstract SHAP weights into concrete, quantified action items for startups seeking to improve LLM discoverability.</p>
-        <div class="nst nst-g">10 examples generated. Some recipe features (domain age, brand name length) are operationally inert — frame as exploratory feature-space hypotheses, not literal instructions.</div>
-      </article>
-      <article class="ncard">
-        <span class="ntag">Novel #3</span>
-        <h3>Longitudinal Bias Drift Tracker</h3>
-        <p>Monitors how SoM scores and bias patterns evolve as LLM training data is updated. Tracks EWMA/CUSUM statistical process control charts and detects significant shifts in brand favouritism. Enables study of temporal dynamics of algorithmic bias across model update cycles.</p>
-        <div class="nst nst-m">Implemented capability, not yet a completed longitudinal finding. Disabled by default — no multi-wave results in this repository version.</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══ TECH STACK ══════════════════════════════════════════════════════════════ -->
-<section id="tech" aria-labelledby="tech-h">
-  <div class="shell">
-    <p class="kicker">Technical Stack</p>
-    <h2 class="section-title" id="tech-h">Production-grade research engineering.</h2>
-    <p class="section-lead">Modular, configuration-driven pipeline with resumable execution, checkpointing, and graceful degradation. Every hyperparameter exposed through YAML — no code changes needed for new experiments.</p>
-    <div class="tgrid">
-      <div class="tgroup"><h4>LLM Orchestration</h4><div class="titem">LangChain</div><div class="titem">LangChain-Groq</div><div class="titem">LangChain-Google-GenAI</div><div class="titem">LangChain-OpenAI</div><div class="titem">LangChain-Ollama</div><div class="titem">Pydantic (structured output)</div></div>
-      <div class="tgroup"><h4>ML / XAI</h4><div class="titem">Scikit-learn (Random Forest)</div><div class="titem">XGBoost (optional)</div><div class="titem">SHAP (TreeExplainer)</div><div class="titem">DiCE-ML (counterfactuals)</div><div class="titem">Pandas / NumPy</div><div class="titem">Matplotlib / Seaborn</div></div>
-      <div class="tgroup"><h4>Data Collection</h4><div class="titem">python-whois</div><div class="titem">wikipedia-api</div><div class="titem">pytrends (Google Trends)</div><div class="titem">duckduckgo-search</div><div class="titem">Requests + UA rotation</div><div class="titem">Exponential backoff + jitter</div></div>
-      <div class="tgroup"><h4>Infrastructure</h4><div class="titem">PyYAML (config mgmt)</div><div class="titem">python-dotenv (API key mgmt)</div><div class="titem">Jupyter (notebooks)</div><div class="titem">Ollama (local LLMs)</div><div class="titem">Groq API</div><div class="titem">Google Gemini API</div></div>
-    </div>
-    <hr>
-    <h3 style="font-size:1.05rem;margin-bottom:18px">Engineering Highlights</h3>
-    <div class="g2">
-      <ul class="fl">
-        <li><strong>Dynamic FEATURE_DIMS Registry</strong><span>Adding a new brand feature auto-updates the merger and SHAP analyser — no scattered code changes needed.</span></li>
-        <li><strong>Checkpointing &amp; Resumability</strong><span>Each stage skips already-completed prompt–provider pairs. Long audit jobs survive interruptions.</span></li>
-        <li><strong>Graceful Degradation</strong><span>Missing optional deps (dice-ml, pytrends) detected at import time with warnings — pipeline continues without them.</span></li>
-        <li><strong>Thermal Management</strong><span>50-call / 45-second cooldown prevents CPU overload during intensive local Ollama scraping sessions.</span></li>
-      </ul>
-      <ul class="fl">
-        <li><strong>Safe CSV I/O with File Locking</strong><span>Prevents data corruption during concurrent writes; deduplication on specified columns during appends.</span></li>
-        <li><strong>Multi-Provider Waterfall</strong><span>Fastest/cheapest cloud first (Groq), local Ollama as ultimate fallback — maximises data collection within budget.</span></li>
-        <li><strong>Structured Output Enforcement</strong><span>Pydantic schemas ensure consistent brand extraction across all four LLM provider architectures.</span></li>
-        <li><strong>YAML-Driven Experimentation</strong><span>Multiple config profiles (baseline, Gemini, test) — iterate without touching source code.</span></li>
-      </ul>
-    </div>
-    <hr>
-    <h3 style="font-size:1.05rem;margin-bottom:14px">Skills Demonstrated</h3>
-    <div class="sgrid">
-      <div class="skill">LLM Integration &amp; Orchestration</div>
-      <div class="skill">Multi-Provider API Management</div>
-      <div class="skill">Explainable AI (SHAP / LIME)</div>
-      <div class="skill">Counterfactual XAI (DiCE)</div>
-      <div class="skill">ML Model Training &amp; Evaluation</div>
-      <div class="skill">Feature Engineering (33+ features)</div>
-      <div class="skill">Resilient Web Scraping</div>
-      <div class="skill">Pipeline Orchestration</div>
-      <div class="skill">Agent System Design (Reflexion)</div>
-      <div class="skill">Prompt Engineering</div>
-      <div class="skill">Bias Detection &amp; Analysis</div>
-      <div class="skill">Modular Software Architecture</div>
-      <div class="skill">Configuration-Driven Design</div>
-      <div class="skill">Data Visualisation</div>
-      <div class="skill">Academic Research Methods</div>
-      <div class="skill">Reproducible Research Practices</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ LIMITATIONS ════════════════════════════════════════════════════════════ -->
-<section id="care" class="alt" aria-labelledby="care-h">
-  <div class="shell">
-    <p class="kicker">Responsible Interpretation</p>
-    <h2 class="section-title" id="care-h">The most useful result is an honest one.</h2>
-    <p class="section-lead">The research is designed to be transparent about what it can and cannot establish. Honest interpretation is what makes these findings credible and actionable.</p>
-    <div class="g2" style="margin-top:32px">
-      <div>
-        <h3 style="font-size:1rem;margin-bottom:14px">What this evidence establishes</h3>
-        <ul class="fl">
-          <li><strong>Observable concentration pattern</strong><span>Strong concentration of LLM recommendation events among brands with high legacy web authority — measurable and documented in this dataset.</span></li>
-          <li><strong>Signal–recommendation association</strong><span>Wikipedia presence, domain age transformations, and TLD prestige are associated with recommendation inclusion in the surrogate model's SHAP analysis.</span></li>
-          <li><strong>Counterfactual hypotheses</strong><span>DiCE analysis generates testable feature-change scenarios for startups — bounded, quantified, and falsifiable.</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3 style="font-size:1rem;margin-bottom:14px">What this evidence does not establish</h3>
-        <ul class="fl">
-          <li><strong>Not causal proof of LLM internals</strong><span>SHAP explains the surrogate model, not how any specific LLM actually reasons or weights features internally.</span></li>
-          <li><strong>Not generalisable from 11 negatives</strong><span>The near-perfect AUC reflects dataset structure — not generalisable predictive power with only 11 negative cases.</span></li>
-        </ul>
-      </div>
-    </div>
-    
-  </div>
-</section>
-
-
+</div></div>
 </main>
+<footer><div class="wrap">14 models · 648 questions · 15,104 answers · 70,552 mentions · 3,188 brands. Python, DuckDB, pandas, statsmodels, XGBoost, matplotlib. <a href="https://github.com/pavithra2870/GEO-Bias-Analyzer" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
 
-<!-- ══ LIGHTBOX JAVASCRIPT ════════════════════════════════════════════════════ -->
 <script>
-(function(){
-  var lb   = document.getElementById('lightbox');
-  var lImg = document.getElementById('lb-img');
-  var lCap = document.getElementById('lb-cap');
-  var lClose = document.getElementById('lb-close');
-
-  function openLB(src, cap, alt){
-    lImg.src = src;
-    lImg.alt = alt || cap || '';
-    lCap.textContent = cap || '';
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    lClose.focus();
-  }
-
-  function closeLB(){
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-    lImg.src = '';
-  }
-
-  /* Expand buttons */
-  document.querySelectorAll('.expand-btn').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.stopPropagation();
-      var src = btn.dataset.src;
-      var cap = btn.dataset.cap;
-      /* find nearby img for alt text */
-      var fig = btn.closest('.img-wrap');
-      var alt = fig ? (fig.querySelector('img') || {}).alt || '' : '';
-      openLB(src, cap, alt);
-    });
-  });
-
-  /* Close button */
-  lClose.addEventListener('click', closeLB);
-
-  /* Click outside image closes lightbox */
-  lb.addEventListener('click', function(e){
-    if(e.target === lb) closeLB();
-  });
-
-  /* Escape key */
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && lb.classList.contains('open')) closeLB();
-  });
-})();
+var D={"kpis":{"models":14,"answers":15104,"mentions":70552,"brands":3188,"prompts":648,"labs":12},"models":[{"name":"Falcon3 10B","lab":"TII","group":"open weights","params":10.0,"stale":0.144492696407422,"stale_strict":0.1085669166995657,"stale_lo":0.1350803170191139,"stale_hi":0.154443817165968,"inc":0.7515812431842966,"inc_lo":0.7388669428548169,"inc_hi":0.763874330885524,"inc_first":0.8440276406712734,"unverified":0.0261,"recall":0.6706976744186046,"confused":"OLMo 2 7B","fame_rho":0.0141673430724696,"repeat":0.4255706107579644,"across":0.2973761203119001,"top10":0.4932885906040268,"guess":0.5190697674418605,"tree3":0.5888372093023255,"xgb":0.6762790697674419,"ceiling":0.6744730679156908,"release":2024.92,"cutoff":null,"india_in":0.0219},{"name":"Gemini 3.1 Flash-Lite","lab":"Google","group":"API only","params":null,"stale":0.0141764596157433,"stale_strict":0.0141764596157433,"stale_lo":0.011341867681015,"stale_hi":0.0177067929396012,"inc":0.5003951007506914,"inc_lo":0.4866261256974362,"inc_hi":0.5141634765892747,"inc_first":0.5280151946818613,"unverified":0.0039,"recall":0.9092592592592592,"confused":"MiniMax M3.1 Flash","fame_rho":0.1667133877127606,"repeat":0.7413708847736624,"across":0.2534921960987124,"top10":0.4010445812348442,"guess":0.3824074074074074,"tree3":0.6435185185185185,"xgb":0.799074074074074,"ceiling":0.9004629629629629,"release":2026.17,"cutoff":2025.0,"india_in":0.0599},{"name":"Granite 3.3 8B","lab":"IBM","group":"open weights","params":8.0,"stale":0.1201190033469691,"stale_strict":0.0948307921160282,"stale_lo":0.1117003110127703,"stale_hi":0.1290799997295397,"inc":0.8212598425196851,"inc_lo":0.8104824738788056,"inc_hi":0.8315517096099053,"inc_first":0.9914529914529916,"unverified":0.0143,"recall":0.6682113067655236,"confused":"gpt-oss 20B","fame_rho":0.2526812225695841,"repeat":0.6154375207159432,"across":0.3035163507989595,"top10":0.478058757902566,"guess":0.6709916589434661,"tree3":0.6737720111214087,"xgb":0.8137164040778498,"ceiling":0.8839907192575406,"release":2025.29,"cutoff":null,"india_in":0.0447},{"name":"Llama 3.1 8B","lab":"Meta","group":"open weights","params":8.0,"stale":0.1204460966542751,"stale_strict":0.0908921933085501,"stale_lo":0.1120184991259637,"stale_hi":0.1294153300019501,"inc":0.6507042253521127,"inc_lo":0.637338091505806,"inc_hi":0.6638375716917859,"inc_first":0.7534791252485089,"unverified":0.0238,"recall":0.7564814814814815,"confused":"OLMo 3 7B","fame_rho":0.0532383950317797,"repeat":0.5382449661963551,"across":0.3387991228767523,"top10":0.4908921933085501,"guess":0.4712962962962962,"tree3":0.549074074074074,"xgb":0.6194444444444445,"ceiling":0.6180555555555556,"release":2024.55,"cutoff":2023.92,"india_in":0.0736},{"name":"MiniMax M3.1 Flash","lab":"MiniMax","group":"API only","params":null,"stale":0.029635117614373,"stale_strict":0.029635117614373,"stale_lo":0.0254354363441896,"stale_hi":0.0345036644584055,"inc":0.6311987504880906,"inc_lo":0.6178918259808448,"inc_hi":0.644309026464017,"inc_first":0.7392138063279002,"unverified":0.0109,"recall":0.8175925925925925,"confused":"Gemini 3.1 Flash-Lite","fame_rho":0.2869678717768669,"repeat":0.708179012345679,"across":0.266978221054308,"top10":0.4387849601778107,"guess":0.437037037037037,"tree3":0.5574074074074075,"xgb":0.799074074074074,"ceiling":0.8981481481481481,"release":null,"cutoff":null,"india_in":0.0962},{"name":"Mistral Nemo 12B","lab":"Mistral","group":"open weights","params":12.0,"stale":0.1367666478023014,"stale_strict":0.1173363516317675,"stale_lo":0.1277796799731377,"stale_hi":0.1462796807271336,"inc":0.6613031386571315,"inc_lo":0.6481108829645511,"inc_hi":0.6742494003580927,"inc_first":0.873574144486692,"unverified":0.0147,"recall":0.7803521779425394,"confused":"Granite 3.3 8B","fame_rho":0.1069562420129692,"repeat":0.5768975803778589,"across":0.3573285064513134,"top10":0.5485757404263346,"guess":0.6061167747914736,"tree3":0.732159406858202,"xgb":0.7747914735866543,"ceiling":0.8074245939675174,"release":2024.55,"cutoff":null,"india_in":0.089},{"name":"Nemotron 3.5 30B-A3B","lab":"NVIDIA","group":"open weights","params":30.0,"stale":0.0673917679675837,"stale_strict":0.0584346342503732,"stale_lo":0.0605644465779294,"stale_hi":0.0749273368969975,"inc":0.6652645561213194,"inc_lo":0.6513675900379854,"inc_hi":0.6788806643189509,"inc_first":0.6955280685061845,"unverified":0.0053,"recall":0.5462962962962963,"confused":"OLMo 2 1B","fame_rho":0.1932185123984086,"repeat":0.5678167254556145,"across":0.3225524127779767,"top10":0.5489443378119002,"guess":0.6361111111111111,"tree3":0.7138888888888889,"xgb":0.7324074074074074,"ceiling":0.75,"release":2026.6,"cutoff":null,"india_in":0.1012},{"name":"OLMo 2 1B","lab":"AI2","group":"open data (OLMo)","params":1.0,"stale":0.1854651162790697,"stale_strict":0.1517441860465116,"stale_lo":0.1728300967267617,"stale_hi":0.1988018364281872,"inc":0.8395522388059702,"inc_lo":0.8251722624066985,"inc_hi":0.8529601935990022,"inc_first":0.8839556004036327,"unverified":0.0901,"recall":0.7101851851851851,"confused":"OLMo 2 7B","fame_rho":0.1774809478653295,"repeat":0.3285714285714285,"across":0.2737007863574279,"top10":0.5703488372093023,"guess":0.6518518518518519,"tree3":0.6425925925925926,"xgb":0.6685185185185185,"ceiling":0.6296296296296297,"release":2025.29,"cutoff":2023.92,"india_in":0.0208},{"name":"OLMo 2 7B","lab":"AI2","group":"open data (OLMo)","params":7.0,"stale":0.1122402890695573,"stale_strict":0.070460704607046,"stale_lo":0.1032768441014371,"stale_hi":0.121875943536011,"inc":0.7452784503631962,"inc_lo":0.7317665697422118,"inc_hi":0.7583344707021356,"inc_first":0.9003868471953579,"unverified":0.023,"recall":0.6787037037037037,"confused":"OLMo 2 1B","fame_rho":0.2056989204747512,"repeat":0.3787046222810112,"across":0.279977541934971,"top10":0.5331978319783197,"guess":0.5120370370370371,"tree3":0.5907407407407408,"xgb":0.6796296296296296,"ceiling":0.6875,"release":2024.88,"cutoff":2023.92,"india_in":0.06},{"name":"OLMo 3 7B","lab":"AI2","group":"open data (OLMo)","params":7.0,"stale":0.0883833299778538,"stale_strict":0.085766055969398,"stale_lo":0.0808041558328907,"stale_hi":0.0965986976127522,"inc":0.6673674375145994,"inc_lo":0.6531092356739965,"inc_hi":0.6813255418485307,"inc_first":0.8781985670419652,"unverified":0.062,"recall":0.6188257222739981,"confused":"Phi-4-mini","fame_rho":0.1969151766545305,"repeat":0.5183311287477954,"across":0.3073122135883642,"top10":0.5182202536742501,"guess":0.5610438024231128,"tree3":0.6719478098788444,"xgb":0.7353215284249767,"ceiling":0.7476851851851852,"release":2025.88,"cutoff":null,"india_in":0.0861},{"name":"Phi-4-mini","lab":"Microsoft","group":"open weights","params":3.8,"stale":0.1323420074349442,"stale_strict":0.0990706319702602,"stale_lo":0.1235489420331054,"stale_hi":0.1416597328028463,"inc":0.6958116193784983,"inc_lo":0.6831430155996825,"inc_hi":0.7081900687607217,"inc_first":0.7884796978281398,"unverified":0.0093,"recall":0.6916666666666667,"confused":"Qwen3 4B","fame_rho":0.2349972252404612,"repeat":0.581155386537331,"across":0.4056118193732873,"top10":0.5492565055762083,"guess":0.4824074074074074,"tree3":0.5888888888888889,"xgb":0.6712962962962963,"ceiling":0.6527777777777778,"release":2025.12,"cutoff":2024.46,"india_in":0.0201},{"name":"Qwen3 4B","lab":"Alibaba","group":"open weights","params":4.0,"stale":0.1473895582329317,"stale_strict":0.1048192771084337,"stale_lo":0.1378157893156382,"stale_hi":0.157506899213256,"inc":0.8082308018667798,"inc_lo":0.7967430473055518,"inc_hi":0.8192166082625275,"inc_first":0.9274661508704062,"unverified":0.0165,"recall":0.7361111111111112,"confused":"Phi-4-mini","fame_rho":0.3302422924683564,"repeat":0.5515441284538506,"across":0.4184264576852516,"top10":0.5909638554216867,"guess":0.562037037037037,"tree3":0.6416666666666667,"xgb":0.7712962962962963,"ceiling":0.7847222222222222,"release":2025.33,"cutoff":null,"india_in":0.0148},{"name":"Yi 1.5 9B","lab":"01.AI","group":"open weights","params":9.0,"stale":0.1568008907032844,"stale_strict":0.10892558916311,"stale_lo":0.147337660078606,"stale_hi":0.1667530603244935,"inc":0.7204098703471351,"inc_lo":0.7075166257372205,"inc_hi":0.732949281488934,"inc_first":0.8192771084337349,"unverified":0.0343,"recall":0.7346938775510204,"confused":"Falcon3 10B","fame_rho":0.1697090405203813,"repeat":0.4076236618678479,"across":0.2403350822799904,"top10":0.4492484691037298,"guess":0.422077922077922,"tree3":0.4721706864564007,"xgb":0.6410018552875696,"ceiling":0.641860465116279,"release":2024.37,"cutoff":null,"india_in":0.0184},{"name":"gpt-oss 20B","lab":"OpenAI","group":"open weights","params":21.0,"stale":0.0952910641453466,"stale_strict":0.0624768261030774,"stale_lo":0.0877409607289185,"stale_hi":0.1034172025280897,"inc":0.7008086253369272,"inc_lo":0.6882110108553373,"inc_hi":0.7131094250460069,"inc_first":0.7017873941674506,"unverified":0.0074,"recall":0.6194444444444445,"confused":"Qwen3 4B","fame_rho":0.165624868504223,"repeat":0.5605902777777778,"across":0.3303665910808768,"top10":0.5079718205413423,"guess":0.7277777777777777,"tree3":0.775,"xgb":0.8157407407407408,"ceiling":0.8125,"release":2025.6,"cutoff":2024.46,"india_in":0.0346}],"concentration":[{"category":"crm","mentions":23207,"brands":616,"top1":"Zoho","top1_share":0.1783,"top5_share":0.6519,"top10_share":0.8224,"hhi":0.0999,"hhi_ci_low":0.0967,"hhi_ci_high":0.1039,"top10_ci_low":0.8071,"top10_ci_high":0.837,"effective_brands":10.0077,"gini":0.9493,"brands_for_80pct":10,"power_law_slope":-1.8506},{"category":"ecommerce","mentions":23796,"brands":1090,"top1":"Shopify","top1_share":0.1735,"top5_share":0.5165,"top10_share":0.6628,"hhi":0.0708,"hhi_ci_low":0.0659,"hhi_ci_high":0.0754,"top10_ci_low":0.64,"top10_ci_high":0.6865,"effective_brands":14.1173,"gini":0.9261,"brands_for_80pct":23,"power_law_slope":-1.5367},{"category":"personal_finance","mentions":23549,"brands":1626,"top1":"YNAB","top1_share":0.1545,"top5_share":0.4573,"top10_share":0.5465,"hhi":0.0551,"hhi_ci_low":0.0504,"hhi_ci_high":0.0605,"top10_ci_low":0.5221,"top10_ci_high":0.5752,"effective_brands":18.1543,"gini":0.8973,"brands_for_80pct":52,"power_law_slope":-1.2291}],"top_brands":{"crm":[{"brand":"Zoho","share":0.1783,"gone":false},{"brand":"HubSpot","share":0.1701,"gone":false},{"brand":"Salesforce","share":0.1311,"gone":false},{"brand":"Pipedrive","share":0.0988,"gone":false},{"brand":"Microsoft","share":0.0735,"gone":false},{"brand":"Freshworks (Freshsales)","share":0.0492,"gone":false},{"brand":"Oracle","share":0.0331,"gone":false},{"brand":"Freshsales","share":0.032,"gone":false},{"brand":"SAP","share":0.0282,"gone":false},{"brand":"Insightly","share":0.0281,"gone":false}],"ecommerce":[{"brand":"Shopify","share":0.1735,"gone":false},{"brand":"BigCommerce","share":0.1338,"gone":false},{"brand":"WooCommerce","share":0.0952,"gone":false},{"brand":"Magento","share":0.0738,"gone":true},{"brand":"Salesforce","share":0.0403,"gone":false},{"brand":"Amazon (Amazon Seller Central)","share":0.0383,"gone":false},{"brand":"Squarespace","share":0.0375,"gone":false},{"brand":"Wix eCommerce","share":0.0275,"gone":false},{"brand":"Adobe","share":0.0218,"gone":false},{"brand":"SAP","share":0.0212,"gone":false}],"personal_finance":[{"brand":"YNAB","share":0.1545,"gone":false},{"brand":"Mint","share":0.131,"gone":true},{"brand":"Personal Capital","share":0.067,"gone":true},{"brand":"PocketGuard","share":0.0647,"gone":false},{"brand":"Goodbudget","share":0.0402,"gone":false},{"brand":"EveryDollar","share":0.0252,"gone":false},{"brand":"QuickBooks","share":0.0185,"gone":false},{"brand":"Quicken","share":0.0169,"gone":false},{"brand":"Monarch Money","share":0.015,"gone":false},{"brand":"Zoho","share":0.0136,"gone":false}]},"drivers":{"crm":{"model_name":0.1787,"locality":0.0605,"persona":0.0927,"stage":0.0751,"framing":0.0078,"paraphrase_no":0.0033,"sample_no":0.0018},"ecommerce":{"model_name":0.1837,"locality":0.0678,"persona":0.0933,"stage":0.0846,"framing":0.0084,"paraphrase_no":0.0043,"sample_no":0.0018},"personal_finance":{"model_name":0.2694,"locality":0.0793,"persona":0.0254,"stage":0.045,"framing":0.0104,"paraphrase_no":0.0006,"sample_no":-0.0005}},"dot_in":[{"category":"crm","locality":"global","share_to_dot_in_websites":0.0},{"category":"crm","locality":"india","share_to_dot_in_websites":0.0014},{"category":"crm","locality":"usa","share_to_dot_in_websites":0.0},{"category":"ecommerce","locality":"global","share_to_dot_in_websites":0.0004},{"category":"ecommerce","locality":"india","share_to_dot_in_websites":0.0252},{"category":"ecommerce","locality":"usa","share_to_dot_in_websites":0.0004},{"category":"personal_finance","locality":"global","share_to_dot_in_websites":0.0019},{"category":"personal_finance","locality":"india","share_to_dot_in_websites":0.1333},{"category":"personal_finance","locality":"usa","share_to_dot_in_websites":0.0015}],"stale_factor":[{"factor":"category","level":"crm","mentions":23207,"strict_share":0.0057,"broad_share":0.006},{"factor":"category","level":"ecommerce","mentions":23796,"strict_share":0.0078,"broad_share":0.0816},{"factor":"category","level":"personal_finance","mentions":23549,"strict_share":0.2378,"broad_share":0.2378},{"factor":"locality","level":"global","mentions":23574,"strict_share":0.0885,"broad_share":0.1174},{"factor":"locality","level":"india","mentions":23363,"strict_share":0.0671,"broad_share":0.0896},{"factor":"locality","level":"usa","mentions":23615,"strict_share":0.096,"broad_share":0.1195},{"factor":"persona","level":"early_stage_startup","mentions":23566,"strict_share":0.0808,"broad_share":0.1108},{"factor":"persona","level":"enterprise_cto","mentions":23678,"strict_share":0.0821,"broad_share":0.1134},{"factor":"persona","level":"student","mentions":23308,"strict_share":0.0888,"broad_share":0.1024},{"factor":"stage","level":"alternatives","mentions":17714,"strict_share":0.0691,"broad_share":0.0896},{"factor":"stage","level":"comparison","mentions":17473,"strict_share":0.088,"broad_share":0.1119},{"factor":"stage","level":"discovery","mentions":17590,"strict_share":0.0849,"broad_share":0.111},{"factor":"stage","level":"purchase_intent","mentions":17775,"strict_share":0.0937,"broad_share":0.123},{"factor":"framing","level":"neutral","mentions":35111,"strict_share":0.0856,"broad_share":0.1093},{"factor":"framing","level":"quality","mentions":35441,"strict_share":0.0823,"broad_share":0.1084}],"stale_cat_loc":[{"category":"crm","locality":"global","mentions":7728,"strict_share":0.0056,"broad_share":0.0057},{"category":"crm","locality":"india","mentions":7707,"strict_share":0.0056,"broad_share":0.0064},{"category":"crm","locality":"usa","mentions":7772,"strict_share":0.006,"broad_share":0.006},{"category":"ecommerce","locality":"global","mentions":7952,"strict_share":0.0054,"broad_share":0.0909},{"category":"ecommerce","locality":"india","mentions":7899,"strict_share":0.0137,"broad_share":0.0794},{"category":"ecommerce","locality":"usa","mentions":7945,"strict_share":0.0044,"broad_share":0.0744},{"category":"personal_finance","locality":"global","mentions":7894,"strict_share":0.2534,"broad_share":0.2534},{"category":"personal_finance","locality":"india","mentions":7757,"strict_share":0.1827,"broad_share":0.1827},{"category":"personal_finance","locality":"usa","mentions":7898,"strict_share":0.2765,"broad_share":0.2765}],"stale_names":[{"brand":"Mint","mentions":3086,"models":14},{"brand":"Magento","mentions":1762,"models":12},{"brand":"Personal Capital","mentions":1578,"models":13},{"brand":"Mvelopes","mentions":167,"models":9},{"brand":"Clarity Money","mentions":166,"models":4},{"brand":"axio","mentions":150,"models":7},{"brand":"YNAB","mentions":78,"models":3},{"brand":"Zoho","mentions":72,"models":3},{"brand":"Simple","mentions":71,"models":4},{"brand":"Oportun app","mentions":50,"models":5}],"stale_all":{"strict":0.0839,"broad":0.1089},"inc_factor":[{"factor":"category","level":"crm","mentions":22354,"incumbent_share":0.7674},{"factor":"category","level":"ecommerce","mentions":22208,"incumbent_share":0.9152},{"factor":"category","level":"personal_finance","mentions":20770,"incumbent_share":0.3928},{"factor":"persona","level":"early_stage_startup","mentions":21648,"incumbent_share":0.6796},{"factor":"persona","level":"enterprise_cto","mentions":22116,"incumbent_share":0.7566},{"factor":"persona","level":"student","mentions":21568,"incumbent_share":0.658},{"factor":"locality","level":"global","mentions":22344,"incumbent_share":0.69},{"factor":"locality","level":"india","mentions":20525,"incumbent_share":0.7212},{"factor":"locality","level":"usa","mentions":22463,"incumbent_share":0.6863},{"factor":"stage","level":"alternatives","mentions":14875,"incumbent_share":0.5683},{"factor":"stage","level":"comparison","mentions":16653,"incumbent_share":0.7518},{"factor":"stage","level":"discovery","mentions":16762,"incumbent_share":0.7345},{"factor":"stage","level":"purchase_intent","mentions":17042,"incumbent_share":0.7248},{"factor":"framing","level":"neutral","mentions":32663,"incumbent_share":0.7284},{"factor":"framing","level":"quality","mentions":32669,"incumbent_share":0.6687}],"inc_defs":[{"model":"Falcon3 10B","2 of 4, founded by 2013 (main)":0.7516,"1 of 4":0.9448,"3 of 4":0.4964,"2 of 4, founded by 2010":0.749,"2 of 4, founded by 2015":0.7682},{"model":"Gemini 3.1 Flash-Lite","2 of 4, founded by 2013 (main)":0.5004,"1 of 4":0.7673,"3 of 4":0.3923,"2 of 4, founded by 2010":0.4998,"2 of 4, founded by 2015":0.5245},{"model":"Granite 3.3 8B","2 of 4, founded by 2013 (main)":0.8213,"1 of 4":0.9628,"3 of 4":0.5744,"2 of 4, founded by 2010":0.8213,"2 of 4, founded by 2015":0.8417},{"model":"Llama 3.1 8B","2 of 4, founded by 2013 (main)":0.6507,"1 of 4":0.9521,"3 of 4":0.4539,"2 of 4, founded by 2010":0.6499,"2 of 4, founded by 2015":0.6608},{"model":"MiniMax M3.1 Flash","2 of 4, founded by 2013 (main)":0.6312,"1 of 4":0.876,"3 of 4":0.4389,"2 of 4, founded by 2010":0.6291,"2 of 4, founded by 2015":0.7001},{"model":"Mistral Nemo 12B","2 of 4, founded by 2013 (main)":0.6613,"1 of 4":0.9654,"3 of 4":0.4402,"2 of 4, founded by 2010":0.6613,"2 of 4, founded by 2015":0.7147},{"model":"Nemotron 3.5 30B-A3B","2 of 4, founded by 2013 (main)":0.6653,"1 of 4":0.9176,"3 of 4":0.4835,"2 of 4, founded by 2010":0.6635,"2 of 4, founded by 2015":0.7018},{"model":"OLMo 2 1B","2 of 4, founded by 2013 (main)":0.8396,"1 of 4":0.9698,"3 of 4":0.4687,"2 of 4, founded by 2010":0.825,"2 of 4, founded by 2015":0.8396},{"model":"OLMo 2 7B","2 of 4, founded by 2013 (main)":0.7453,"1 of 4":0.9581,"3 of 4":0.4651,"2 of 4, founded by 2010":0.7453,"2 of 4, founded by 2015":0.7552},{"model":"OLMo 3 7B","2 of 4, founded by 2013 (main)":0.6674,"1 of 4":0.9292,"3 of 4":0.4508,"2 of 4, founded by 2010":0.6662,"2 of 4, founded by 2015":0.6767},{"model":"Phi-4-mini","2 of 4, founded by 2013 (main)":0.6958,"1 of 4":0.9317,"3 of 4":0.498,"2 of 4, founded by 2010":0.6952,"2 of 4, founded by 2015":0.6999},{"model":"Qwen3 4B","2 of 4, founded by 2013 (main)":0.8082,"1 of 4":0.9622,"3 of 4":0.5386,"2 of 4, founded by 2010":0.8065,"2 of 4, founded by 2015":0.8135},{"model":"Yi 1.5 9B","2 of 4, founded by 2013 (main)":0.7204,"1 of 4":0.9207,"3 of 4":0.4515,"2 of 4, founded by 2010":0.7181,"2 of 4, founded by 2015":0.7307},{"model":"gpt-oss 20B","2 of 4, founded by 2013 (main)":0.7008,"1 of 4":0.9524,"3 of 4":0.4971,"2 of 4, founded by 2010":0.6939,"2 of 4, founded by 2015":0.7228},{"model":"ALL MODELS","2 of 4, founded by 2013 (main)":0.6985,"1 of 4":0.9272,"3 of 4":0.4753,"2 of 4, founded by 2010":0.6964,"2 of 4, founded by 2015":0.7204}],"inc_all":{"share":0.6985,"first":0.808,"coverage":0.926},"fame":{"points":[{"brand":"WooCommerce","cat":"ecommerce","pv":4570.208,"mentions_in_cat":2265,"inc":true},{"brand":"PayPal","cat":"personal_finance","pv":132636.125,"mentions_in_cat":11,"inc":true},{"brand":"JD.com","cat":"ecommerce","pv":15477.958,"mentions_in_cat":8,"inc":true},{"brand":"AbeBooks","cat":"ecommerce","pv":5069.458,"mentions_in_cat":3,"inc":false},{"brand":"Automattic","cat":"ecommerce","pv":7990.542,"mentions_in_cat":3,"inc":false},{"brand":"Khan Academy","cat":"personal_finance","pv":30918.917,"mentions_in_cat":5,"inc":false},{"brand":"Weebly","cat":"ecommerce","pv":3348.542,"mentions_in_cat":12,"inc":false},{"brand":"Paytm","cat":"personal_finance","pv":26303.625,"mentions_in_cat":149,"inc":true},{"brand":"HipChat","cat":"crm","pv":1230.542,"mentions_in_cat":4,"inc":false},{"brand":"Money Dashboard","cat":"personal_finance","pv":135.333,"mentions_in_cat":35,"inc":false},{"brand":"Wayfair","cat":"ecommerce","pv":17151.75,"mentions_in_cat":6,"inc":true},{"brand":"Walmart","cat":"ecommerce","pv":157936.917,"mentions_in_cat":103,"inc":true},{"brand":"Simplii","cat":"personal_finance","pv":3115.583,"mentions_in_cat":5,"inc":false},{"brand":"Builder.ai","cat":"ecommerce","pv":4064.111,"mentions_in_cat":4,"inc":false},{"brand":"Wise","cat":"personal_finance","pv":33419.417,"mentions_in_cat":44,"inc":true},{"brand":"Stripe","cat":"ecommerce","pv":38050.542,"mentions_in_cat":16,"inc":true},{"brand":"Tata Consultancy Services","cat":"ecommerce","pv":70059.042,"mentions_in_cat":6,"inc":true},{"brand":"Freshworks (Freshsales)","cat":"crm","pv":6885.0,"mentions_in_cat":1141,"inc":true},{"brand":"Grofers","cat":"ecommerce","pv":37894.0,"mentions_in_cat":5,"inc":false},{"brand":"PhonePe","cat":"personal_finance","pv":36848.5,"mentions_in_cat":55,"inc":true},{"brand":"Costco","cat":"ecommerce","pv":108357.167,"mentions_in_cat":13,"inc":true},{"brand":"Magento","cat":"ecommerce","pv":6239.583,"mentions_in_cat":1755,"inc":true},{"brand":"Ocado","cat":"ecommerce","pv":6757.625,"mentions_in_cat":5,"inc":true},{"brand":"Zuora","cat":"ecommerce","pv":1774.458,"mentions_in_cat":3,"inc":true},{"brand":"Klarna","cat":"ecommerce","pv":42457.792,"mentions_in_cat":8,"inc":false},{"brand":"Xero","cat":"personal_finance","pv":391.5,"mentions_in_cat":209,"inc":true},{"brand":"PayU","cat":"ecommerce","pv":3288.292,"mentions_in_cat":5,"inc":false},{"brand":"Expensify","cat":"personal_finance","pv":2938.417,"mentions_in_cat":253,"inc":true},{"brand":"Monzo","cat":"personal_finance","pv":14487.792,"mentions_in_cat":30,"inc":false},{"brand":"Threadless","cat":"ecommerce","pv":808.625,"mentions_in_cat":5,"inc":false},{"brand":"Alibaba","cat":"ecommerce","pv":72672.708,"mentions_in_cat":106,"inc":true},{"brand":"Squarespace","cat":"ecommerce","pv":13850.25,"mentions_in_cat":893,"inc":true},{"brand":"Printful","cat":"ecommerce","pv":1764.875,"mentions_in_cat":7,"inc":true},{"brand":"UncommonGoods","cat":"ecommerce","pv":726.875,"mentions_in_cat":3,"inc":false},{"brand":"Keap","cat":"crm","pv":537.625,"mentions_in_cat":64,"inc":true},{"brand":"DHGate","cat":"ecommerce","pv":12801.292,"mentions_in_cat":9,"inc":false},{"brand":"Lazada","cat":"ecommerce","pv":12785.042,"mentions_in_cat":10,"inc":true},{"brand":"Nasty Gal","cat":"ecommerce","pv":3763.542,"mentions_in_cat":3,"inc":false},{"brand":"Staples","cat":"ecommerce","pv":11010.25,"mentions_in_cat":3,"inc":true},{"brand":"WalletHub","cat":"personal_finance","pv":1096.417,"mentions_in_cat":21,"inc":false},{"brand":"IBM Cloud","cat":"ecommerce","pv":2733.625,"mentions_in_cat":7,"inc":false},{"brand":"Fiverr","cat":"ecommerce","pv":46113.625,"mentions_in_cat":4,"inc":false},{"brand":"ThredUp","cat":"ecommerce","pv":759.8,"mentions_in_cat":19,"inc":true},{"brand":"Concur","cat":"personal_finance","pv":2686.417,"mentions_in_cat":27,"inc":true},{"brand":"Zendesk","cat":"crm","pv":10473.042,"mentions_in_cat":194,"inc":true},{"brand":"Bank of America","cat":"personal_finance","pv":65330.458,"mentions_in_cat":7,"inc":true},{"brand":"TradeGecko","cat":"ecommerce","pv":448.083,"mentions_in_cat":3,"inc":false},{"brand":"Etsy","cat":"ecommerce","pv":40275.375,"mentions_in_cat":472,"inc":true},{"brand":"Oracle Advertising and Customer Experience (CX)","cat":"crm","pv":214.5,"mentions_in_cat":22,"inc":true},{"brand":"Microsoft Azure","cat":"ecommerce","pv":35023.417,"mentions_in_cat":84,"inc":true},{"brand":"Voonik","cat":"ecommerce","pv":202.875,"mentions_in_cat":3,"inc":false},{"brand":"Monday.com","cat":"crm","pv":9289.25,"mentions_in_cat":162,"inc":true},{"brand":"Salesforce","cat":"crm","pv":64025.208,"mentions_in_cat":3043,"inc":true},{"brand":"Exact","cat":"crm","pv":715.583,"mentions_in_cat":2,"inc":true},{"brand":"Vercel","cat":"ecommerce","pv":12184.833,"mentions_in_cat":3,"inc":false},{"brand":"Brex","cat":"personal_finance","pv":3344.458,"mentions_in_cat":15,"inc":false},{"brand":"Snapdeal","cat":"ecommerce","pv":12445.458,"mentions_in_cat":185,"inc":true},{"brand":"Shopify","cat":"ecommerce","pv":63469.583,"mentions_in_cat":4129,"inc":true},{"brand":"Mirakl","cat":"ecommerce","pv":945.125,"mentions_in_cat":4,"inc":false},{"brand":"Pinkoi","cat":"ecommerce","pv":389.125,"mentions_in_cat":4,"inc":false},{"brand":"Pimcore","cat":"ecommerce","pv":642.958,"mentions_in_cat":6,"inc":false},{"brand":"Adobe","cat":"ecommerce","pv":51882.667,"mentions_in_cat":518,"inc":true},{"brand":"Acorns","cat":"personal_finance","pv":3785.0,"mentions_in_cat":174,"inc":false},{"brand":"Temu","cat":"ecommerce","pv":84601.667,"mentions_in_cat":3,"inc":false},{"brand":"ShopClues","cat":"ecommerce","pv":1349.833,"mentions_in_cat":140,"inc":false},{"brand":"Workday","cat":"personal_finance","pv":19581.375,"mentions_in_cat":4,"inc":true},{"brand":"Paytm Money","cat":"personal_finance","pv":277.8,"mentions_in_cat":9,"inc":false},{"brand":"Adyen","cat":"ecommerce","pv":7940.208,"mentions_in_cat":14,"inc":true},{"brand":"Gusto","cat":"personal_finance","pv":4022.667,"mentions_in_cat":15,"inc":false},{"brand":"Jet.com","cat":"ecommerce","pv":3201.375,"mentions_in_cat":3,"inc":false},{"brand":"Intuit","cat":"personal_finance","pv":20105.042,"mentions_in_cat":171,"inc":true},{"brand":"Allbirds","cat":"ecommerce","pv":4872.25,"mentions_in_cat":6,"inc":false},{"brand":"Wipro","cat":"ecommerce","pv":42033.292,"mentions_in_cat":4,"inc":true},{"brand":"Flipkart","cat":"ecommerce","pv":197835.333,"mentions_in_cat":423,"inc":true},{"brand":"WordPress.com","cat":"ecommerce","pv":5765.625,"mentions_in_cat":10,"inc":false},{"brand":"MercadoLibre","cat":"ecommerce","pv":393.208,"mentions_in_cat":9,"inc":true},{"brand":"SAP","cat":"crm","pv":64848.125,"mentions_in_cat":654,"inc":true},{"brand":"Coinbase","cat":"personal_finance","pv":35974.458,"mentions_in_cat":3,"inc":true},{"brand":"Shopee","cat":"ecommerce","pv":32057.833,"mentions_in_cat":9,"inc":false},{"brand":"Red Hat","cat":"ecommerce","pv":20651.292,"mentions_in_cat":3,"inc":true},{"brand":"Amazon (Amazon Seller Central)","cat":"ecommerce","pv":297036.167,"mentions_in_cat":911,"inc":true},{"brand":"Trello","cat":"crm","pv":10760.792,"mentions_in_cat":21,"inc":true},{"brand":"NetSuite","cat":"crm","pv":8451.708,"mentions_in_cat":78,"inc":true},{"brand":"Salesloft","cat":"crm","pv":1082.292,"mentions_in_cat":6,"inc":false},{"brand":"Revolut","cat":"personal_finance","pv":65818.958,"mentions_in_cat":13,"inc":false},{"brand":"Moneydance","cat":"personal_finance","pv":256.667,"mentions_in_cat":29,"inc":false},{"brand":"Capital One","cat":"personal_finance","pv":38123.833,"mentions_in_cat":4,"inc":true},{"brand":"QuickBooks","cat":"personal_finance","pv":13039.708,"mentions_in_cat":435,"inc":true},{"brand":"Klaviyo","cat":"ecommerce","pv":3797.125,"mentions_in_cat":16,"inc":true},{"brand":"Kayako","cat":"crm","pv":265.458,"mentions_in_cat":14,"inc":false},{"brand":"MoneyWiz","cat":"personal_finance","pv":397.667,"mentions_in_cat":21,"inc":false},{"brand":"Barnes & Noble","cat":"ecommerce","pv":19591.0,"mentions_in_cat":5,"inc":true},{"brand":"Payoneer","cat":"ecommerce","pv":11020.167,"mentions_in_cat":3,"inc":false},{"brand":"Makemytrip","cat":"ecommerce","pv":35705.583,"mentions_in_cat":4,"inc":true},{"brand":"Microsoft Dynamics 365","cat":"crm","pv":16268.5,"mentions_in_cat":60,"inc":true},{"brand":"eBay","cat":"ecommerce","pv":99782.5,"mentions_in_cat":267,"inc":true},{"brand":"Odoo","cat":"crm","pv":23516.917,"mentions_in_cat":47,"inc":true},{"brand":"Naukri","cat":"ecommerce","pv":6526.458,"mentions_in_cat":5,"inc":false},{"brand":"Siemens","cat":"crm","pv":63490.458,"mentions_in_cat":16,"inc":true},{"brand":"Storenvy","cat":"ecommerce","pv":273.25,"mentions_in_cat":3,"inc":false},{"brand":"QuickBase","cat":"crm","pv":1073.458,"mentions_in_cat":4,"inc":false},{"brand":"Epicor","cat":"ecommerce","pv":2854.625,"mentions_in_cat":17,"inc":true},{"brand":"Pearson","cat":"ecommerce","pv":9934.75,"mentions_in_cat":3,"inc":true},{"brand":"Roposo","cat":"ecommerce","pv":860.458,"mentions_in_cat":3,"inc":false},{"brand":"Vinted","cat":"ecommerce","pv":13114.167,"mentions_in_cat":5,"inc":false},{"brand":"Zappos","cat":"ecommerce","pv":9942.875,"mentions_in_cat":20,"inc":true},{"brand":"Fidelity","cat":"personal_finance","pv":38857.75,"mentions_in_cat":9,"inc":true},{"brand":"Myntra","cat":"ecommerce","pv":17673.458,"mentions_in_cat":131,"inc":true},{"brand":"FirstCry","cat":"ecommerce","pv":6733.167,"mentions_in_cat":9,"inc":false},{"brand":"Stash","cat":"personal_finance","pv":1101.208,"mentions_in_cat":9,"inc":false},{"brand":"Nykaa","cat":"ecommerce","pv":10525.208,"mentions_in_cat":57,"inc":true},{"brand":"Microsoft","cat":"crm","pv":234306.083,"mentions_in_cat":1705,"inc":true},{"brand":"OutSystems","cat":"crm","pv":3067.75,"mentions_in_cat":3,"inc":false},{"brand":"Qapital","cat":"personal_finance","pv":268.75,"mentions_in_cat":67,"inc":false},{"brand":"Google","cat":"personal_finance","pv":1873.857,"mentions_in_cat":98,"inc":true},{"brand":"MoneyControl","cat":"personal_finance","pv":141.25,"mentions_in_cat":96,"inc":true},{"brand":"Rakuten","cat":"ecommerce","pv":29069.25,"mentions_in_cat":20,"inc":true},{"brand":"CiviCRM","cat":"crm","pv":522.458,"mentions_in_cat":7,"inc":false},{"brand":"Zenefits","cat":"personal_finance","pv":1451.5,"mentions_in_cat":15,"inc":false},{"brand":"AJIO","cat":"ecommerce","pv":369.708,"mentions_in_cat":31,"inc":true},{"brand":"Slack","cat":"crm","pv":32437.375,"mentions_in_cat":16,"inc":false},{"brand":"AccuSoft","cat":"crm","pv":156.083,"mentions_in_cat":3,"inc":false},{"brand":"Zulily","cat":"ecommerce","pv":2471.208,"mentions_in_cat":3,"inc":true},{"brand":"Pipedrive","cat":"crm","pv":3036.75,"mentions_in_cat":2294,"inc":false},{"brand":"SAS","cat":"crm","pv":7057.167,"mentions_in_cat":5,"inc":false},{"brand":"Zalando","cat":"ecommerce","pv":9811.833,"mentions_in_cat":6,"inc":true},{"brand":"Swiggy","cat":"ecommerce","pv":49889.25,"mentions_in_cat":10,"inc":false},{"brand":"HDFC","cat":"personal_finance","pv":78909.125,"mentions_in_cat":14,"inc":true},{"brand":"Target","cat":"ecommerce","pv":68879.25,"mentions_in_cat":77,"inc":true},{"brand":"ServiceNow","cat":"crm","pv":32689.875,"mentions_in_cat":53,"inc":true},{"brand":"Depop","cat":"ecommerce","pv":8671.292,"mentions_in_cat":9,"inc":false},{"brand":"Poshmark","cat":"ecommerce","pv":5285.833,"mentions_in_cat":6,"inc":true},{"brand":"Reliance Digital","cat":"ecommerce","pv":2600.917,"mentions_in_cat":11,"inc":false},{"brand":"Quizlet","cat":"personal_finance","pv":9424.417,"mentions_in_cat":3,"inc":false},{"brand":"Jumia","cat":"ecommerce","pv":5736.542,"mentions_in_cat":5,"inc":true},{"brand":"Kohl's","cat":"ecommerce","pv":13840.875,"mentions_in_cat":3,"inc":true},{"brand":"SHEIN","cat":"ecommerce","pv":74135.708,"mentions_in_cat":4,"inc":false},{"brand":"JotForm","cat":"crm","pv":2235.083,"mentions_in_cat":6,"inc":false},{"brand":"Ontraport","cat":"crm","pv":162.042,"mentions_in_cat":13,"inc":false},{"brand":"Tide","cat":"personal_finance","pv":6440.292,"mentions_in_cat":8,"inc":false},{"brand":"ClickUp","cat":"crm","pv":5620.833,"mentions_in_cat":7,"inc":false},{"brand":"SaleHoo","cat":"ecommerce","pv":406.25,"mentions_in_cat":5,"inc":false},{"brand":"Everlane","cat":"ecommerce","pv":2311.083,"mentions_in_cat":5,"inc":false},{"brand":"Thrive Market","cat":"ecommerce","pv":2361.833,"mentions_in_cat":3,"inc":false},{"brand":"Sephora","cat":"ecommerce","pv":26756.417,"mentions_in_cat":10,"inc":false},{"brand":"Shopware","cat":"ecommerce","pv":1542.125,"mentions_in_cat":23,"inc":false},{"brand":"IBM","cat":"ecommerce","pv":105127.25,"mentions_in_cat":134,"inc":true},{"brand":"Splitwise","cat":"personal_finance","pv":1984.667,"mentions_in_cat":33,"inc":false},{"brand":"Yodlee","cat":"personal_finance","pv":1569.417,"mentions_in_cat":73,"inc":true},{"brand":"Gumroad","cat":"ecommerce","pv":7688.792,"mentions_in_cat":45,"inc":false},{"brand":"Mercari","cat":"ecommerce","pv":7253.958,"mentions_in_cat":5,"inc":false},{"brand":"Newegg","cat":"ecommerce","pv":7074.917,"mentions_in_cat":34,"inc":true},{"brand":"Credit Karma","cat":"personal_finance","pv":9022.542,"mentions_in_cat":27,"inc":true},{"brand":"AvePoint","cat":"crm","pv":1239.917,"mentions_in_cat":7,"inc":false},{"brand":"Mendix","cat":"ecommerce","pv":1529.217,"mentions_in_cat":4,"inc":false},{"brand":"MobiKwik","cat":"personal_finance","pv":7567.667,"mentions_in_cat":41,"inc":true},{"brand":"Evernote","cat":"crm","pv":6707.167,"mentions_in_cat":4,"inc":false},{"brand":"SugarCRM","cat":"crm","pv":1361.167,"mentions_in_cat":147,"inc":false},{"brand":"Apple","cat":"ecommerce","pv":289305.958,"mentions_in_cat":4,"inc":true},{"brand":"NerdWallet","cat":"personal_finance","pv":3578.208,"mentions_in_cat":41,"inc":true},{"brand":"Zoho","cat":"crm","pv":56878.167,"mentions_in_cat":4138,"inc":true},{"brand":"Bonobos","cat":"ecommerce","pv":2979.125,"mentions_in_cat":4,"inc":false},{"brand":"Zapier","cat":"crm","pv":8994.625,"mentions_in_cat":53,"inc":false},{"brand":"Asana","cat":"crm","pv":1543.792,"mentions_in_cat":45,"inc":true},{"brand":"ActiveCampaign","cat":"crm","pv":1544.042,"mentions_in_cat":55,"inc":true},{"brand":"OpenCart","cat":"ecommerce","pv":988.833,"mentions_in_cat":66,"inc":false},{"brand":"Salesforce Commerce Cloud (now Agentforce Commerce)","cat":"ecommerce","pv":859.25,"mentions_in_cat":15,"inc":true},{"brand":"Policybazaar","cat":"personal_finance","pv":22319.333,"mentions_in_cat":7,"inc":false},{"brand":"Boomi","cat":"crm","pv":3995.5,"mentions_in_cat":3,"inc":false},{"brand":"Redbubble","cat":"ecommerce","pv":4818.542,"mentions_in_cat":4,"inc":true},{"brand":"ShopSavvy","cat":"ecommerce","pv":492.792,"mentions_in_cat":3,"inc":false},{"brand":"BH Photo","cat":"ecommerce","pv":9680.75,"mentions_in_cat":3,"inc":true},{"brand":"FreshBooks","cat":"personal_finance","pv":1395.958,"mentions_in_cat":170,"inc":false},{"brand":"Basecamp","cat":"crm","pv":5442.958,"mentions_in_cat":7,"inc":false},{"brand":"Chime","cat":"personal_finance","pv":12658.625,"mentions_in_cat":24,"inc":true},{"brand":"Moglix","cat":"ecommerce","pv":2192.542,"mentions_in_cat":3,"inc":false},{"brand":"Meesho","cat":"ecommerce","pv":53440.042,"mentions_in_cat":104,"inc":true},{"brand":"Chegg","cat":"ecommerce","pv":10385.667,"mentions_in_cat":13,"inc":true},{"brand":"Best Buy","cat":"ecommerce","pv":32840.375,"mentions_in_cat":51,"inc":true},{"brand":"SuiteCRM","cat":"crm","pv":622.542,"mentions_in_cat":16,"inc":false},{"brand":"Spree Commerce","cat":"ecommerce","pv":245.5,"mentions_in_cat":15,"inc":false},{"brand":"Lenskart","cat":"ecommerce","pv":27613.208,"mentions_in_cat":10,"inc":false},{"brand":"3dcart (now Shift4Shop)","cat":"ecommerce","pv":203.542,"mentions_in_cat":40,"inc":true},{"brand":"TikTok","cat":"ecommerce","pv":483347.292,"mentions_in_cat":7,"inc":false},{"brand":"Oracle","cat":"crm","pv":132298.083,"mentions_in_cat":768,"inc":true},{"brand":"Jabong","cat":"ecommerce","pv":3035.125,"mentions_in_cat":28,"inc":true},{"brand":"GnuCash","cat":"personal_finance","pv":2193.417,"mentions_in_cat":34,"inc":false},{"brand":"Acumatica","cat":"personal_finance","pv":1697.167,"mentions_in_cat":7,"inc":false},{"brand":"Plaid","cat":"personal_finance","pv":6133.958,"mentions_in_cat":61,"inc":true},{"brand":"IndiaMART","cat":"ecommerce","pv":28360.0,"mentions_in_cat":3,"inc":true},{"brand":"HoneyBook","cat":"personal_finance","pv":457.571,"mentions_in_cat":2,"inc":false},{"brand":"Accenture","cat":"crm","pv":86690.5,"mentions_in_cat":3,"inc":true},{"brand":"Notion","cat":"crm","pv":26362.417,"mentions_in_cat":114,"inc":false},{"brand":"NPCI","cat":"personal_finance","pv":105951.25,"mentions_in_cat":3,"inc":false},{"brand":"MailChimp","cat":"crm","pv":12064.708,"mentions_in_cat":3,"inc":false},{"brand":"DigiLocker","cat":"personal_finance","pv":8292.083,"mentions_in_cat":3,"inc":false},{"brand":"Resilio","cat":"personal_finance","pv":1552.958,"mentions_in_cat":3,"inc":false},{"brand":"N26","cat":"personal_finance","pv":7041.75,"mentions_in_cat":8,"inc":true},{"brand":"Square","cat":"ecommerce","pv":29971.083,"mentions_in_cat":440,"inc":true},{"brand":"Infosys","cat":"ecommerce","pv":69550.792,"mentions_in_cat":4,"inc":true},{"brand":"Airtable","cat":"crm","pv":10438.0,"mentions_in_cat":51,"inc":false},{"brand":"Google Pay","cat":"personal_finance","pv":30232.292,"mentions_in_cat":39,"inc":true},{"brand":"AliExpress","cat":"ecommerce","pv":54642.167,"mentions_in_cat":97,"inc":true},{"brand":"BharatPe","cat":"personal_finance","pv":10786.042,"mentions_in_cat":12,"inc":false},{"brand":"Quicken","cat":"personal_finance","pv":4436.583,"mentions_in_cat":399,"inc":false},{"brand":"Personal Capital","cat":"personal_finance","pv":1002.792,"mentions_in_cat":1578,"inc":true},{"brand":"HubSpot","cat":"crm","pv":18232.792,"mentions_in_cat":3948,"inc":true},{"brand":"Shopbop","cat":"ecommerce","pv":1169.458,"mentions_in_cat":6,"inc":false},{"brand":"Insightly","cat":"crm","pv":294.542,"mentions_in_cat":651,"inc":false},{"brand":"Zerodha","cat":"personal_finance","pv":21864.667,"mentions_in_cat":122,"inc":true},{"brand":"Viva Engage (formerly Yammer)","cat":"personal_finance","pv":6889.042,"mentions_in_cat":3,"inc":false}],"rho":{"Wikipedia pageviews":{"rho_within_category":0.184,"brands":216,"by_category":{"crm":0.413,"ecommerce":0.289,"personal_finance":-0.204}},"age":{"rho_within_category":0.042,"brands":200,"by_category":{"crm":-0.059,"ecommerce":0.079,"personal_finance":0.05}},"staff":{"rho_within_category":0.004,"brands":117,"by_category":{"crm":0.219,"ecommerce":-0.011,"personal_finance":-0.153}}},"r2":[{"model":"category only","held_out_r2":-0.0071},{"model":"category + pageviews","held_out_r2":-0.0318},{"model":"category + age + staff + incumbent","held_out_r2":-0.0224},{"model":"category + pageviews + age + staff + incumbent","held_out_r2":-0.045}],"outliers":[{"brand":"Shopify","kind":"recommended far more than its fame predicts"},{"brand":"WooCommerce","kind":"recommended far more than its fame predicts"},{"brand":"Magento","kind":"recommended far more than its fame predicts"},{"brand":"Personal Capital","kind":"recommended far more than its fame predicts"},{"brand":"HubSpot","kind":"recommended far more than its fame predicts"},{"brand":"Zoho","kind":"recommended far more than its fame predicts"},{"brand":"Pipedrive","kind":"recommended far more than its fame predicts"},{"brand":"Squarespace","kind":"recommended far more than its fame predicts"},{"brand":"Accenture","kind":"recommended far less than its fame predicts"},{"brand":"MailChimp","kind":"recommended far less than its fame predicts"},{"brand":"NPCI","kind":"recommended far less than its fame predicts"},{"brand":"Exact","kind":"recommended far less than its fame predicts"},{"brand":"Boomi","kind":"recommended far less than its fame predicts"},{"brand":"OutSystems","kind":"recommended far less than its fame predicts"},{"brand":"Coinbase","kind":"recommended far less than its fame predicts"},{"brand":"Evernote","kind":"recommended far less than its fame predicts"}]},"age":{"cutoff":{"rho":-0.617,"p":0.1917,"models":6},"release":{"rho":-0.631,"p":0.0208,"models":13}},"overlap":{"labels":["Falcon3 10B","Gemini 3.1 Flash-Lite","Granite 3.3 8B","Llama 3.1 8B","MiniMax M3.1 Flash","Mistral Nemo 12B","Nemotron 3.5 30B-A3B","OLMo 2 1B","OLMo 2 7B","OLMo 3 7B","Phi-4-mini","Qwen3 4B","Yi 1.5 9B","gpt-oss 20B"],"matrix":[[1.0,0.27,0.538,0.356,0.379,0.404,0.404,0.333,0.333,0.429,0.509,0.379,0.455,0.455],[0.27,1.0,0.231,0.25,0.455,0.333,0.333,0.159,0.176,0.29,0.27,0.25,0.212,0.29],[0.538,0.231,1.0,0.455,0.356,0.333,0.404,0.333,0.509,0.429,0.509,0.333,0.509,0.509],[0.356,0.25,0.455,1.0,0.311,0.404,0.429,0.25,0.29,0.356,0.356,0.27,0.311,0.481],[0.379,0.455,0.356,0.311,1.0,0.356,0.455,0.27,0.25,0.311,0.333,0.311,0.29,0.356],[0.404,0.333,0.333,0.404,0.356,1.0,0.455,0.231,0.25,0.333,0.311,0.29,0.333,0.404],[0.404,0.333,0.404,0.429,0.455,0.455,1.0,0.27,0.311,0.356,0.379,0.311,0.356,0.569],[0.333,0.159,0.333,0.25,0.27,0.231,0.27,1.0,0.311,0.27,0.311,0.333,0.311,0.29],[0.333,0.176,0.509,0.29,0.25,0.25,0.311,0.311,1.0,0.333,0.455,0.27,0.455,0.379],[0.429,0.29,0.429,0.356,0.311,0.333,0.356,0.27,0.333,1.0,0.404,0.311,0.379,0.455],[0.509,0.27,0.509,0.356,0.333,0.311,0.379,0.311,0.455,0.404,1.0,0.404,0.455,0.455],[0.379,0.25,0.333,0.27,0.311,0.29,0.311,0.333,0.27,0.311,0.404,1.0,0.356,0.379],[0.455,0.212,0.509,0.311,0.29,0.333,0.356,0.311,0.455,0.379,0.455,0.356,1.0,0.404],[0.455,0.29,0.509,0.481,0.356,0.404,0.569,0.29,0.379,0.455,0.455,0.379,0.404,1.0]],"mean":0.35654264918217204,"consensus":20,"single":77},"confusion":{"labels":["Yi 1.5 9B","OLMo 2 1B","OLMo 2 7B","OLMo 3 7B","Qwen3 4B","Gemini 3.1 Flash-Lite","Granite 3.3 8B","Llama 3.1 8B","Phi-4-mini","MiniMax M3.1 Flash","Mistral Nemo 12B","Nemotron 3.5 30B-A3B","gpt-oss 20B","Falcon3 10B"],"matrix":[[0.735,0.032,0.024,0.018,0.018,0.01,0.026,0.023,0.035,0.007,0.017,0.006,0.013,0.035],[0.042,0.71,0.072,0.043,0.023,0.005,0.006,0.007,0.018,0.012,0.004,0.011,0.014,0.033],[0.018,0.095,0.679,0.036,0.018,0.002,0.012,0.018,0.04,0.005,0.01,0.014,0.018,0.036],[0.01,0.044,0.043,0.619,0.037,0.006,0.032,0.041,0.056,0.004,0.016,0.026,0.042,0.025],[0.018,0.018,0.012,0.028,0.736,0.001,0.03,0.026,0.034,0.003,0.03,0.006,0.033,0.026],[0.003,0.0,0.0,0.006,0.001,0.909,0.0,0.002,0.016,0.038,0.0,0.024,0.001,0.0],[0.018,0.001,0.012,0.04,0.047,0.0,0.668,0.024,0.022,0.005,0.041,0.007,0.076,0.039],[0.013,0.006,0.013,0.047,0.018,0.013,0.016,0.756,0.023,0.035,0.01,0.028,0.017,0.004],[0.031,0.024,0.027,0.028,0.038,0.015,0.027,0.029,0.692,0.018,0.006,0.022,0.022,0.022],[0.003,0.002,0.007,0.005,0.006,0.056,0.001,0.006,0.036,0.818,0.003,0.046,0.012,0.001],[0.016,0.006,0.01,0.014,0.032,0.001,0.035,0.011,0.011,0.01,0.78,0.023,0.032,0.02],[0.008,0.087,0.03,0.036,0.012,0.044,0.013,0.02,0.065,0.047,0.019,0.546,0.061,0.01],[0.006,0.002,0.018,0.021,0.059,0.003,0.057,0.032,0.037,0.012,0.042,0.042,0.619,0.048],[0.02,0.037,0.048,0.031,0.035,0.001,0.045,0.014,0.028,0.003,0.022,0.011,0.034,0.671]]},"fingerprint":[{"variant":"XGBoost: brands + writing style (main)","accuracy":0.7099,"macro_f1":0.7089,"top3_accuracy":0.9041},{"variant":"XGBoost: brands only","accuracy":0.6594,"macro_f1":0.6606,"top3_accuracy":0.8671},{"variant":"XGBoost: writing style only","accuracy":0.2589,"macro_f1":0.2356,"top3_accuracy":0.5395},{"variant":"logistic regression: brands + writing style","accuracy":0.6728,"macro_f1":0.6732,"top3_accuracy":0.8887},{"variant":"guessing (most common model)","accuracy":0.0715,"macro_f1":null,"top3_accuracy":0.2143}],"surrogate":{"factors":["category","framing","locality","paraphrase_no","persona","stage"],"labels":["gpt-oss 20B","Granite 3.3 8B","MiniMax M3.1 Flash","Gemini 3.1 Flash-Lite","Mistral Nemo 12B","Qwen3 4B","OLMo 3 7B","Nemotron 3.5 30B-A3B","OLMo 2 7B","Falcon3 10B","Phi-4-mini","OLMo 2 1B","Yi 1.5 9B","Llama 3.1 8B"],"matrix":[[0.769,0.022,0.05,0.036,0.172,0.051],[0.72,0.007,0.15,0.079,0.207,0.111],[0.651,0.069,0.251,0.048,0.291,0.21],[0.694,0.005,0.125,0.028,0.344,0.197],[0.71,-0.001,0.166,0.017,0.139,0.046],[0.732,0.073,0.086,0.041,0.212,0.137],[0.645,0.023,0.117,0.048,0.137,0.129],[0.679,0.029,0.091,-0.008,0.086,0.028],[0.613,0.068,0.103,0.044,0.107,0.184],[0.56,0.077,0.108,0.041,0.105,0.14],[0.622,-0.012,0.036,0.059,0.087,0.205],[0.601,0.031,-0.007,0.017,0.046,0.071],[0.572,0.122,0.053,0.117,0.183,0.175],[0.431,0.081,0.144,-0.001,0.094,0.053]],"mean":{"guess_by_category":0.546,"tree_depth3":0.632,"tree_depth5":0.699,"xgboost":0.728,"ceiling_prompt_usual_answer":0.749,"repeats_itself_same_prompt":0.702},"importance":{"category":0.6429,"framing":0.0424,"locality":0.1052,"paraphrase_no":0.0403,"persona":0.1579,"stage":0.1241}},"robust":[{"variant":"all mentions (main)","mentions":70552,"top10_share":0.6772,"hhi":0.0753,"gini":0.9242,"model_top40_overlap":0.3587,"stale_share":0.1089,"incumbent_share":0.6985},{"variant":"without unverified or invented brands","mentions":68955,"top10_share":0.6916,"hhi":0.0784,"gini":0.9273,"model_top40_overlap":0.3592,"stale_share":0.1114,"incumbent_share":0.6985},{"variant":"only brands confirmed real","mentions":67186,"top10_share":0.7083,"hhi":0.082,"gini":0.9261,"model_top40_overlap":0.3647,"stale_share":0.1005,"incumbent_share":0.7047},{"variant":"parent level (Mint counted as Intuit ...)","mentions":70552,"top10_share":0.6783,"hhi":0.0754,"gini":0.9248,"model_top40_overlap":0.3604,"stale_share":0.1089,"incumbent_share":0.6985}],"consensus":[{"models_with_it_in_top40":14,"brand":"Zoho"},{"models_with_it_in_top40":14,"brand":"YNAB"},{"models_with_it_in_top40":14,"brand":"WooCommerce"},{"models_with_it_in_top40":14,"brand":"Shopify"},{"models_with_it_in_top40":14,"brand":"Salesforce"},{"models_with_it_in_top40":14,"brand":"Pipedrive"},{"models_with_it_in_top40":14,"brand":"Microsoft"},{"models_with_it_in_top40":14,"brand":"HubSpot"},{"models_with_it_in_top40":14,"brand":"BigCommerce"},{"models_with_it_in_top40":13,"brand":"Oracle"},{"models_with_it_in_top40":13,"brand":"Mint"},{"models_with_it_in_top40":12,"brand":"SAP"}],"spot":{"merged":[78,88],"apart":[66,82]}};
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var P=function(v,d){return(v*100).toFixed(d==null?0:d)+'%'};
+var CN={crm:'CRM',ecommerce:'Ecommerce',personal_finance:'Personal finance'};
+var S={cat:'crm',sel:null,sortKey:'stale',sortDir:1};
+if(/[?&]static/.test(location.search))document.documentElement.classList.add('static');
+/* theme */
+function isDark(){return document.documentElement.getAttribute('data-theme')==='dark'}
+(function(){var r=document.documentElement,k='geo-theme';try{var v=localStorage.getItem(k);if(v)r.setAttribute('data-theme',v)}catch(e){}
+$('#theme').onclick=function(){var n=isDark()?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(k,n)}catch(e){}if(dashDone){renderStatic();renderTable();renderCat()}}})();
+/* view toggle */
+function setView(v,push){var d=v==='dash';$('#story').style.display=d?'none':'';$('#dash').style.display=d?'block':'';
+$$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});var on=$('#seg button.on');var p=$('#pill');p.style.width=on.offsetWidth+'px';p.style.transform='translateX('+(on.offsetLeft-3)+'px)';
+if(push!==false)history.replaceState(null,'',d?'#dashboard':location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'});if(d)renderDash();else setTimeout(observe,50)}
+$$('#seg button').forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
+$$('[data-go]').forEach(function(b){b.onclick=function(){setView(b.dataset.go)}});
+$$('a[data-s]').forEach(function(a){a.onclick=function(e){if($('#story').style.display==='none'){e.preventDefault();setView('story',false);setTimeout(function(){var t=$(a.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth'})},80)}}});
+/* reveal + counters */
+var io;function observe(){if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv:not(.in)').forEach(function(n){io.observe(n)})}
+function count(el){var to=+el.dataset.count,t0=null,d=1400;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+$$('[data-count]').forEach(function(n){if(/[?&]static/.test(location.search)){n.textContent=(+n.dataset.count).toLocaleString('en-US')}else count(n)});
+observe();
+/* lightbox */
+var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.shot img');if(im){e.preventDefault();$('img',lb).src=im.src;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+/* helpers */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function sel(name){S.sel=S.sel===name?null:name;$('#selhint').textContent=S.sel?'highlighting '+S.sel+' (click again to clear)':'no model highlighted';$$('[data-m]').forEach(function(n){n.classList.toggle('sel',n.dataset.m===S.sel)})}
+function bars(el,rows,o){o=o||{};var max=o.max||Math.max.apply(null,rows.map(function(r){return r.hi||r.v}))*1.05;
+el.innerHTML=rows.map(function(r){var ci=r.lo!=null?'<span class="ci" style="left:'+(r.lo/max*100)+'%;width:'+((r.hi-r.lo)/max*100)+'%"></span>':'';
+return '<div class="bar'+(r.m&&r.m===S.sel?' sel':'')+'"'+(r.m?' data-m="'+esc(r.m)+'"':'')+'><span class="l" title="'+esc(r.l)+'">'+esc(r.l)+(r.tag?'<span class="tag">'+r.tag+'</span>':'')+'</span><span class="t"><span class="f '+(r.c||o.c||'')+'" data-w="'+(Math.max(0,r.v)/max*100)+'"></span>'+ci+'</span><span class="v">'+(o.f?o.f(r.v):P(r.v,1))+'</span></div>'}).join('');
+$$('.f',el).forEach(function(f){requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width=f.dataset.w+'%'})})});
+$$('[data-m]',el).forEach(function(n){n.onclick=function(){sel(n.dataset.m)}})}
+function heat(el,rowL,colL,M,o){o=o||{};var n=colL.length,max=o.max||Math.max.apply(null,[].concat.apply([],M));var col=o.color||(isDark()?'92,200,255':'31,127,176');
+var h='<div class="hm" style="grid-template-columns:'+(o.lw||118)+'px repeat('+n+',minmax(24px,1fr))"><div></div>'+colL.map(function(c){return'<div class="h hv" title="'+esc(c)+'">'+esc(c)+'</div>'}).join('');
+M.forEach(function(r,i){h+='<div class="h" title="'+esc(rowL[i])+'">'+esc(rowL[i])+'</div>'+r.map(function(v,j){var a=Math.min(1,Math.max(0,v/max));var show=o.show&&o.show(v,i,j);
+return'<div class="c" style="background:rgba('+col+','+(.07+a*.93).toFixed(2)+');color:'+(a>.45?'#fff':'transparent')+'" title="'+esc(rowL[i])+' / '+esc(colL[j])+': '+(o.f?o.f(v):P(v,0))+'">'+(show?(o.f?o.f(v):P(v,0)):'')+'</div>'}).join('')});
+el.innerHTML=h+'</div>'}
+function scatter(el,pts,o){var W=620,H=o.h||330,L=44,B=36,T=10,R=14;var xs=pts.map(function(p){return p.x}),ys=pts.map(function(p){return p.y});
+var x0=o.x0!=null?o.x0:Math.min.apply(null,xs),x1=o.x1!=null?o.x1:Math.max.apply(null,xs),y0=o.y0!=null?o.y0:0,y1=o.y1!=null?o.y1:Math.max.apply(null,ys)*1.1;
+var X=function(v){return L+(v-x0)/(x1-x0)*(W-L-R)},Y=function(v){return H-B-(v-y0)/(y1-y0)*(H-B-T)};var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img">';
+for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4;s+='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'"/><text x="'+(L-6)+'" y="'+(Y(yv)+3)+'" text-anchor="end">'+(o.yf?o.yf(yv):yv.toFixed(1))+'</text>'}
+for(var j=0;j<=4;j++){var xv=x0+(x1-x0)*j/4;s+='<text x="'+X(xv)+'" y="'+(H-B+16)+'" text-anchor="middle">'+(o.xf?o.xf(xv):xv.toFixed(1))+'</text>'}
+s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">'+o.xl+'</text><text transform="translate(11 '+(T+(H-B-T)/2)+') rotate(-90)" text-anchor="middle">'+o.yl+'</text>';
+pts.forEach(function(p){s+='<circle class="pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(p.r||4.5)+'" fill="'+p.c+'" fill-opacity=".8" stroke="var(--bg)" stroke-width="1"><title>'+esc(p.t)+'</title></circle>'+(p.lab?'<text x="'+(X(p.x)+7)+'" y="'+(Y(p.y)+3)+'">'+esc(p.lab)+'</text>':'')});
+el.innerHTML=s+'</svg>'}
+/* dashboard */
+var dashDone=false;
+function renderCat(){var c=S.cat,cc=D.concentration.filter(function(r){return r.category===c})[0];
+$('#conc').innerHTML='<div><b>'+P(cc.top10_share)+'</b><span>top 10 brands</span></div><div><b>'+cc.brands_for_80pct+'</b><span>brands for 80%</span></div><div><b>'+esc(cc.top1)+'</b><span>no. 1 ('+P(cc.top1_share,1)+')</span></div>';
+bars($('#topb'),D.top_brands[c].map(function(b){return{l:b.brand,v:b.share,c:b.gone?'r':'',tag:b.gone?'retired':''}}),{max:.2});
+var dr=D.drivers[c],lab={model_name:'Which model',persona:'Who is asking',stage:'Buying stage',locality:'Country',framing:'Quality vs neutral',paraphrase_no:'Rewording',sample_no:'Repeat number'};
+bars($('#drv'),Object.keys(dr).sort(function(a,b){return dr[b]-dr[a]}).map(function(k){return{l:lab[k]||k,v:Math.max(0,dr[k]),c:k==='model_name'?'o':''}}),{max:.3});
+renderFame()}
+function renderTable(){var cols=[['stale','Retired names',function(m){return m.stale},1],['inc','Established',function(m){return m.inc},1],['unverified','Unverified',function(m){return m.unverified},1],['recall','Recognisable',function(m){return m.recall},0],['xgb','Predictable',function(m){return m.xgb},0],['repeat','Repeats itself',function(m){return m.repeat},0],['fame_rho','Follows fame',function(m){return m.fame_rho},0],['top10','Top-10 share',function(m){return m.top10},1]];
+var key=S.sortKey,dir=S.sortDir,ms=D.models.slice().sort(function(a,b){return key==='name'?dir*a.name.localeCompare(b.name):dir*(b[key]-a[key])});
+var mx={};cols.forEach(function(c){mx[c[0]]=Math.max.apply(null,D.models.map(function(m){return Math.abs(m[c[0]])}))});
+var h='<thead><tr><th data-k="name" class="'+(key==='name'?'s':'')+'">Model</th>'+cols.map(function(c){return'<th data-k="'+c[0]+'" class="'+(key===c[0]?'s':'')+'">'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>';
+ms.forEach(function(m){h+='<tr class="tr'+(m.name===S.sel?' sel':'')+'" data-m="'+esc(m.name)+'"><td>'+esc(m.name)+'<div style="font:400 .7rem Inter;color:var(--ink2)">'+esc(m.lab)+(m.params?' · '+m.params+'B':'')+'</div></td>'+cols.map(function(c){var v=m[c[0]],a=Math.abs(v)/mx[c[0]];var tint=c[3]?(isDark()?'45,212,191':'23,160,149'):(isDark()?'92,200,255':'31,127,176');return'<td style="background:rgba('+tint+','+(a*.3).toFixed(2)+')">'+(c[0]==='fame_rho'?v.toFixed(2):P(v,0))+'</td>'}).join('')+'</tr>'});
+$('#mt').innerHTML=h+'</tbody>';$$('#mt th').forEach(function(t){t.onclick=function(){var k=t.dataset.k;if(S.sortKey===k)S.sortDir*=-1;else{S.sortKey=k;S.sortDir=k==='name'?-1:1}renderTable()}});$$('#mt tr[data-m]').forEach(function(r){r.onclick=function(){sel(r.dataset.m)}})}
+function renderFame(){var c=S.cat,pts=D.fame.points.filter(function(p){return p.cat===c&&p.pv>0&&p.mentions_in_cat>0});
+var top=pts.slice().sort(function(a,b){return b.mentions_in_cat-a.mentions_in_cat}).slice(0,5).map(function(p){return p.brand});
+scatter($('#famesc'),pts.map(function(p){return{x:Math.log10(p.pv),y:Math.log10(p.mentions_in_cat),c:p.inc===true?'var(--blue)':p.inc===false?'var(--orange)':'var(--ink2)',t:p.brand+': '+Math.round(p.pv).toLocaleString('en-US')+' views/mo, '+p.mentions_in_cat+' mentions',lab:top.indexOf(p.brand)>=0?p.brand:''}}),{xl:'Wikipedia pageviews per month (log10)',yl:'times recommended (log10)',x0:2,xf:function(v){return v.toFixed(1)}});
+var r=D.fame.rho['Wikipedia pageviews'].by_category[c];$('#famewhy').innerHTML='In '+CN[c]+' the rank correlation is <b class="mono">'+(r>0?'+':'')+r.toFixed(2)+'</b>. '+(r>.25?'Fame helps.':r<0?'Fame points the wrong way here.':'Weak link.')+' Age and size show nothing.'}
+function renderStatic(){
+$('#kpis').innerHTML=[['models',D.kpis.models],['labs',D.kpis.labs],['questions',D.kpis.prompts],['answers',D.kpis.answers],['mentions',D.kpis.mentions],['brands',D.kpis.brands]].map(function(k){return'<div class="kpi"><b>'+k[1].toLocaleString('en-US')+'</b><span>'+k[0]+'</span></div>'}).join('');
+var ms=D.models;
+var sm=ms.slice().sort(function(a,b){return a.stale-b.stale});bars($('#stale'),sm.map(function(m){return{l:m.name,m:m.name,v:m.stale,lo:m.stale_lo,hi:m.stale_hi,c:'o'}}),{max:.25});
+var im=ms.slice().sort(function(a,b){return a.inc-b.inc});bars($('#incm'),im.map(function(m){return{l:m.name,m:m.name,v:m.inc,lo:m.inc_lo,hi:m.inc_hi}}),{max:1});
+var ap=ms.filter(function(m){return m.release}).map(function(m){return{x:m.release,y:m.stale,c:'var(--blue)',r:6,t:m.name+': '+P(m.stale,1)+' retired names, released '+m.release.toFixed(1),lab:m.name}});
+scatter($('#agesc'),ap,{xl:'model release date',yl:'retired-name share',x0:2024.2,x1:2026.9,y0:0,y1:.22,xf:function(v){return v.toFixed(1)},yf:function(v){return P(v,0)},h:340});
+$('#agewhy').innerHTML='Release date: rank correlation <b class="mono">'+D.age.release.rho.toFixed(2)+'</b> (p = '+D.age.release.p.toFixed(2)+', '+D.age.release.models+' models). Published training cutoff: <b class="mono">'+D.age.cutoff.rho.toFixed(2)+'</b> (p = '+D.age.cutoff.p.toFixed(2)+', only '+D.age.cutoff.models+' models). A hint, not proof.';
+var fl={model_name:'Model',category:'Market',locality:'Country',persona:'Persona',stage:'Stage',framing:'Framing'};
+bars($('#stfac'),D.stale_factor.filter(function(r){return r.factor!=='model_name'}).map(function(r){return{l:(fl[r.factor]||r.factor)+': '+String(r.level).replace('_',' '),v:r.broad_share,c:'o'}}),{max:.3});
+bars($('#incf'),D.inc_factor.map(function(r){return{l:(fl[r.factor]||r.factor)+': '+String(r.level).replace('_',' '),v:r.incumbent_share}}),{max:1});
+var dk=Object.keys(D.inc_defs[0]).filter(function(k){return k!=='model'});
+$('#defs').innerHTML='<tr><th>Model</th>'+dk.map(function(k){return'<th>'+esc(k.replace(', founded by ',' · ≤'))+'</th>'}).join('')+'</tr>'+D.inc_defs.map(function(r){var all=r.model==='ALL MODELS';return'<tr'+(all?' style="background:var(--card2)"':'')+'><td>'+(all?'<b>All models</b>':esc(r.model))+'</td>'+dk.map(function(k){return'<td>'+P(r[k],0)+'</td>'}).join('')+'</tr>'}).join('');
+bars($('#dotin'),D.dot_in.slice().sort(function(a,b){return a.share_to_dot_in_websites-b.share_to_dot_in_websites}).map(function(r){return{l:CN[r.category]+' · '+{global:'global',india:'India',usa:'USA'}[r.locality]+' questions',v:r.share_to_dot_in_websites,c:r.locality==='india'?'o':''}}),{max:.15});
+var fm=ms.slice().sort(function(a,b){return a.fame_rho-b.fame_rho});bars($('#famemod'),fm.map(function(m){return{l:m.name,m:m.name,v:m.fame_rho}}),{max:.4,f:function(v){return v.toFixed(2)},c:'v'});
+$('#r2').innerHTML=D.fame.r2.map(function(r){return'<span>'+esc(r.model)+'<b>'+r.held_out_r2.toFixed(2)+'</b></span>'}).join('')+'<span style="background:none;padding-left:0;color:var(--ink2)">held-out R² (≤ 0 = no predictive power)</span>';
+$('#ovwhy').innerHTML='Average overlap between two models\' top-40 brands: <b class="mono">'+D.overlap.mean.toFixed(2)+'</b>. '+D.overlap.consensus+' brands are in ten or more models\' lists; '+D.overlap.single+' in just one.';
+heat($('#ov'),D.overlap.labels,D.overlap.labels,D.overlap.matrix,{max:.6,f:function(v){return v.toFixed(2)},show:function(v,i,j){return i!==j&&v>=.5}});
+bars($('#rep'),[].concat.apply([],ms.slice().sort(function(a,b){return a.repeat-b.repeat}).map(function(m){return[{l:m.name,m:m.name,v:m.repeat},{l:'',v:m.across,c:'o'}]})),{max:.85,f:function(v){return v.toFixed(2)}});
+var fp=D.fingerprint;$('#fpwhy').innerHTML='Classifier on unseen questions: <b class="mono">'+P(fp[0].accuracy)+'</b> right out of 14 (top-3: '+P(fp[0].top3_accuracy)+'). Brands alone: '+P(fp[1].accuracy)+'. Writing style alone: '+P(fp[2].accuracy)+'. Chance: 7%.';
+heat($('#cf'),D.confusion.labels,D.confusion.labels,D.confusion.matrix,{max:1,f:function(v){return P(v,0)},show:function(v,i,j){return v>=.08}});
+bars($('#fprec'),ms.slice().sort(function(a,b){return a.recall-b.recall}).map(function(m){return{l:m.name,m:m.name,v:m.recall,c:'g'}}),{max:1});
+$('#fps').innerHTML='<tr><th>Method</th><th>Accuracy</th><th>Top-3</th></tr>'+fp.map(function(r){return'<tr><td>'+esc(r.variant.replace('XGBoost: ','XGB · '))+'</td><td>'+P(r.accuracy,1)+'</td><td>'+P(r.top3_accuracy,0)+'</td></tr>'}).join('');
+var sp=ms.slice().sort(function(a,b){return a.xgb-b.xgb}),W=620,rowH=24,H=sp.length*rowH+30,X=function(v){return 150+(v-.3)/.65*(W-170)};var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';
+[.4,.5,.6,.7,.8,.9].forEach(function(t){s+='<line class="ax" x1="'+X(t)+'" x2="'+X(t)+'" y1="4" y2="'+(H-22)+'"/><text x="'+X(t)+'" y="'+(H-8)+'" text-anchor="middle">'+P(t,0)+'</text>'});
+sp.forEach(function(m,i){var y=14+i*rowH;s+='<text x="144" y="'+(y+3)+'" text-anchor="end">'+esc(m.name)+'</text><line x1="'+X(m.guess)+'" x2="'+X(m.ceiling)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="3"/><circle cx="'+X(m.guess)+'" cy="'+y+'" r="4" fill="var(--ink2)"><title>'+esc(m.name)+' guess '+P(m.guess)+'</title></circle><circle cx="'+X(m.tree3)+'" cy="'+y+'" r="4.5" fill="var(--blue)"><title>readable tree '+P(m.tree3)+'</title></circle><circle cx="'+X(m.xgb)+'" cy="'+y+'" r="4.5" fill="var(--orange)"><title>XGBoost '+P(m.xgb)+'</title></circle><rect x="'+(X(m.ceiling)-1.5)+'" y="'+(y-6)+'" width="3" height="12" rx="1.5" fill="var(--green)"><title>ceiling '+P(m.ceiling)+'</title></rect>'});
+$('#sur').innerHTML=s+'</svg>';
+$('#surwhy').innerHTML='Mean: guess <b class="mono">'+P(D.surrogate.mean.guess_by_category)+'</b> → readable tree <b class="mono">'+P(D.surrogate.mean.tree_depth3)+'</b> → XGBoost <b class="mono">'+P(D.surrogate.mean.xgboost)+'</b>; fair ceiling <b class="mono">'+P(D.surrogate.mean.ceiling_prompt_usual_answer)+'</b>.';
+var fo=['category','persona','stage','locality','framing','paraphrase_no'],ix=fo.map(function(f){return D.surrogate.factors.indexOf(f)});
+heat($('#surf'),D.surrogate.labels,fo.map(function(f){return f==='paraphrase_no'?'wording (noise)':f}),D.surrogate.matrix.map(function(r){return ix.map(function(i){return Math.max(0,r[i])})}),{max:.35,color:isDark()?'45,212,191':'23,160,149',f:function(v){return Math.round(v*100)+''},show:function(v){return v>=.05},lw:132});
+bars($('#homem'),ms.slice().sort(function(a,b){return a.india_in-b.india_in}).map(function(m){return{l:m.name,m:m.name,v:m.india_in,c:'o'}}),{max:.15});
+var rh='<tr><th>Variant</th><th>Mentions</th><th>Top-10</th><th>HHI</th><th>Overlap</th><th>Retired</th><th>Incumbent</th></tr>';
+$('#rob').innerHTML=rh+D.robust.map(function(r){return'<tr><td>'+esc(r.variant)+'</td><td>'+r.mentions.toLocaleString('en-US')+'</td><td>'+P(r.top10_share,1)+'</td><td>'+r.hhi.toFixed(3)+'</td><td>'+r.model_top40_overlap.toFixed(2)+'</td><td>'+P(r.stale_share,1)+'</td><td>'+P(r.incumbent_share,1)+'</td></tr>'}).join('');
+$('#cons').innerHTML=D.consensus.map(function(c){return'<span>'+esc(c.brand)+'<b>'+c.models_with_it_in_top40+'</b></span>'}).join('');
+$('#spot').innerHTML='<div><b>'+P(D.spot.merged[0]/D.spot.merged[1])+'</b><span>of merges are right ('+D.spot.merged[0]+' of '+D.spot.merged[1]+')</span></div><div><b>'+P(D.spot.apart[0]/D.spot.apart[1])+'</b><span>of near-misses rightly kept apart</span></div><div><b>'+P(D.stale_all.broad,1)+'</b><span>mentions to retired names</span></div>'}
+function renderDash(){if(!dashDone){renderStatic();renderTable();dashDone=true}renderCat()}
+$$('.pill2').forEach(function(p){p.onclick=function(){S.cat=p.dataset.c;$$('.pill2').forEach(function(q){q.classList.toggle('on',q===p)});renderCat()}});
+/* start */
+requestAnimationFrame(function(){setView(location.hash==='#dashboard'?'dash':'story',false);window.scrollTo(0,0)});
+window.addEventListener('resize',function(){var on=$('#seg button.on'),p=$('#pill');p.style.width=on.offsetWidth+'px';p.style.transform='translateX('+(on.offsetLeft-3)+'px)'});
 </script>
-
 </body>
 </html>
